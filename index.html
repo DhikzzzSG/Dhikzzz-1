@@ -362,27 +362,15 @@ h2::after{
   </script>
   <h1>Dhikzzz</h1>
   <div class="role" id="role"></div>
-  <p>Menjelajahi galaksi teknologi, dari aplikasi mod hingga web modern. Selamat datang di semesta saya.</p>
+  <p>Website gabut untuk menyimpan data diri sendiri.</p>
   <div class="btns">
     <a class="btn p" href="#projects">Lihat Proyek</a>
     <a class="btn" href="https://dhikzzzgalaxy.vercel.app/" target="_blank" rel="noopener">Dhikzzz Galaxy ↗</a>
   </div>
 </section>
 
-<section id="about" class="rv">
-  <h2>About Me</h2>
-  <div class="card">
-    <p>Halo, saya Dhikzzz, kreator di balik Dhikzzz Galaxy, tempat mengunduh aplikasi mod terbaik. Saya suka membangun hal yang berguna, rapi, dan punya tampilan yang keren.</p>
-    <div class="stats">
-      <div><b data-n="50">0</b><span>Aplikasi</span></div>
-      <div><b data-n="10">0</b><span>Proyek</span></div>
-      <div><b data-n="3">0</b><span>Tahun Berkarya</span></div>
-    </div>
-  </div>
-</section>
 
-
-
+<!-- Data Projects -->
 <section id="projects" class="rv">
   <h2>Projects</h2>
   <div class="grid">
@@ -394,6 +382,8 @@ h2::after{
   </div>
 </section>
 
+
+<!-- Data Website -->
 <section id="websites" class="rv">
   <h2>Websites</h2>
   <div class="grid">
@@ -412,6 +402,7 @@ h2::after{
 </section>
 
 
+<!-- Data Music -->
 <section id="music" class="rv">
   <h2>Music</h2>
   <div class="card music-player">
@@ -425,6 +416,8 @@ h2::after{
   </div>
 </section>
 
+
+<!-- Data Contact -->
 <section id="contact" class="rv">
   <h2>Contact</h2>
   <div class="card" style="text-align:center">
@@ -435,6 +428,9 @@ h2::after{
   </div>
 </section>
 
+
+<!-- Data Personal -->
+<!--  PIN 125507 -->
 <section id="personal" class="pers pin-only">
   <h2 class="account-title">Personal Account</h2>
   <div class="lockc" id="lock">
@@ -591,18 +587,78 @@ menuMusicAudio?.addEventListener('ended',()=>{
 });
 // Header music is set to loop continuously. Browsers may block audible autoplay;
 // retry on the visitor's first interaction without requiring a dedicated play screen.
-playHeaderMusic();
-let headerAutoplayRetried=false;
-function retryHeaderMusicAfterInteraction(event){
-  if(event?.target?.closest?.('#musicToggle,.music-track'))return;
-  if(headerAutoplayRetried||!headerMusicEnabled||!headerMusicAudio.paused||!menuMusicAudio.paused)return;
-  headerAutoplayRetried=true;
-  playHeaderMusic();
-  document.removeEventListener('pointerdown',retryHeaderMusicAfterInteraction,true);
-  document.removeEventListener('keydown',retryHeaderMusicAfterInteraction,true);
+// Musik header otomatis dan terus aktif
+let headerAutoplayRetried = false;
+let headerMusicRetryTimer = null;
+
+function playHeaderMusic() {
+  if (!headerMusicEnabled || !headerMusicAudio || !menuMusicAudio.paused) return;
+
+  if (!headerMusicAudio.src) {
+    headerMusicAudio.src = musicPlaylist[0].src;
+    headerMusicAudio.load();
+  }
+
+  if (!headerMusicAudio.paused) return;
+
+  const promise = headerMusicAudio.play();
+
+  if (promise?.catch) {
+    promise.catch(() => {
+      updateHeaderMusicIcon(false);
+    });
+  }
 }
-document.addEventListener('pointerdown',retryHeaderMusicAfterInteraction,true);
-document.addEventListener('keydown',retryHeaderMusicAfterInteraction,true);
+
+// Coba kembali saat pengguna berinteraksi
+function retryHeaderMusicAfterInteraction(event) {
+  if (event?.target?.closest?.('#musicToggle,.music-track')) return;
+  if (!headerMusicEnabled || !headerMusicAudio.paused || !menuMusicAudio.paused) return;
+
+  playHeaderMusic();
+}
+
+// Coba kembali ketika halaman aktif
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) playHeaderMusic();
+});
+
+window.addEventListener('pageshow', () => {
+  playHeaderMusic();
+});
+
+window.addEventListener('focus', () => {
+  playHeaderMusic();
+});
+
+// Coba kembali ketika audio terhenti
+headerMusicAudio.addEventListener('pause', () => {
+  updateHeaderMusicIcon(false);
+
+  if (headerMusicEnabled && menuMusicAudio.paused) {
+    clearTimeout(headerMusicRetryTimer);
+
+    headerMusicRetryTimer = setTimeout(() => {
+      playHeaderMusic();
+    }, 1000);
+  }
+});
+
+// Musik header dimulai otomatis
+headerMusicEnabled = true;
+playHeaderMusic();
+
+document.addEventListener(
+  'pointerdown',
+  retryHeaderMusicAfterInteraction,
+  true
+);
+
+document.addEventListener(
+  'keydown',
+  retryHeaderMusicAfterInteraction,
+  true
+);
 
 // PIN + dekripsi data akun (AES-GCM, kunci dari PBKDF2)
 const D={s:'A7gk+6RlNl2JeLEUVg2lSA==',i:'OiK2VdKslj3KLMYt',c:'w2Zuz737E6P6pHFCA0vzXZaQybk7uEFomEDMB4J05UF4JknWgDqkC8Wq3WrWvG9PKshMn0b9Qmf41niZXipXpLjd+6K7kn6T+XtXmvJ0leixhktnvW6x+qJl67vNq0PF0PBaUvx+0Efn0cZV2oQBQfWmUj6ZSs4H20ouhw==',n:300000};

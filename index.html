@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Dhikzzz</title>
-<meta name="claude:search" content="Website pribadi Dhikzzz (dengan halaman Personal yang dikunci PIN) bertema galaxy gelap dengan gaya liquid glass (kaca cair transparan) dan latar bintang animasi. Berisi profil, keahlian, proyek, dan kontak. Mirip landing page personal bergaya ruang angkasa neon ungu dan biru.">
+<meta name="claude:search" content="Website Pribadi Dhikzzz">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <style>
 :root{
@@ -428,7 +428,6 @@ h2::after{
 <section id="contact" class="rv">
   <h2>Contact</h2>
   <div class="card" style="text-align:center">
-    <p style="margin-bottom:16px">Punya ide atau ingin berkolaborasi? Mari terhubung.</p>
     <div class="btns">
       <a class="btn p" href="https://github.com/dhikzzzgalaxy" target="_blank" rel="noopener">GitHub</a>
       <a class="btn" href="https://dhikzzzgalaxy.vercel.app/" target="_blank" rel="noopener">Website</a>
@@ -460,8 +459,8 @@ h2::after{
 
 <script>
 // Typing role
-const roles=['Web Developer','Mod Creator','UI Enthusiast','Space Explorer'];let ri=0,ci=0,del=false;const el=document.getElementById('role');
-(function type(){const w=roles[ri];el.textContent=w.slice(0,ci)+'▌';
+const roles=['Web Pribadi','Penyimpanan Pribadi','Catatan Pribadi','Data Pribadi'];let ri=0,ci=0,del=false;const el=document.getElementById('role');
+(function type(){const w=roles[ri];el.textContent=w.slice(0,ci)+'┃';
 if(!del&&ci<w.length)ci++;else if(!del){del=true;return setTimeout(type,1200)}else if(ci>0)ci--;else{del=false;ri=(ri+1)%roles.length}
 setTimeout(type,del?40:90)})();
 // Reveal + counters + bars

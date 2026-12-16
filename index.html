@@ -587,78 +587,18 @@ menuMusicAudio?.addEventListener('ended',()=>{
 });
 // Header music is set to loop continuously. Browsers may block audible autoplay;
 // retry on the visitor's first interaction without requiring a dedicated play screen.
-// Musik header otomatis dan terus aktif
-let headerAutoplayRetried = false;
-let headerMusicRetryTimer = null;
-
-function playHeaderMusic() {
-  if (!headerMusicEnabled || !headerMusicAudio || !menuMusicAudio.paused) return;
-
-  if (!headerMusicAudio.src) {
-    headerMusicAudio.src = musicPlaylist[0].src;
-    headerMusicAudio.load();
-  }
-
-  if (!headerMusicAudio.paused) return;
-
-  const promise = headerMusicAudio.play();
-
-  if (promise?.catch) {
-    promise.catch(() => {
-      updateHeaderMusicIcon(false);
-    });
-  }
-}
-
-// Coba kembali saat pengguna berinteraksi
-function retryHeaderMusicAfterInteraction(event) {
-  if (event?.target?.closest?.('#musicToggle,.music-track')) return;
-  if (!headerMusicEnabled || !headerMusicAudio.paused || !menuMusicAudio.paused) return;
-
-  playHeaderMusic();
-}
-
-// Coba kembali ketika halaman aktif
-document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) playHeaderMusic();
-});
-
-window.addEventListener('pageshow', () => {
-  playHeaderMusic();
-});
-
-window.addEventListener('focus', () => {
-  playHeaderMusic();
-});
-
-// Coba kembali ketika audio terhenti
-headerMusicAudio.addEventListener('pause', () => {
-  updateHeaderMusicIcon(false);
-
-  if (headerMusicEnabled && menuMusicAudio.paused) {
-    clearTimeout(headerMusicRetryTimer);
-
-    headerMusicRetryTimer = setTimeout(() => {
-      playHeaderMusic();
-    }, 1000);
-  }
-});
-
-// Musik header dimulai otomatis
-headerMusicEnabled = true;
 playHeaderMusic();
-
-document.addEventListener(
-  'pointerdown',
-  retryHeaderMusicAfterInteraction,
-  true
-);
-
-document.addEventListener(
-  'keydown',
-  retryHeaderMusicAfterInteraction,
-  true
-);
+let headerAutoplayRetried=false;
+function retryHeaderMusicAfterInteraction(event){
+  if(event?.target?.closest?.('#musicToggle,.music-track'))return;
+  if(headerAutoplayRetried||!headerMusicEnabled||!headerMusicAudio.paused||!menuMusicAudio.paused)return;
+  headerAutoplayRetried=true;
+  playHeaderMusic();
+  document.removeEventListener('pointerdown',retryHeaderMusicAfterInteraction,true);
+  document.removeEventListener('keydown',retryHeaderMusicAfterInteraction,true);
+}
+document.addEventListener('pointerdown',retryHeaderMusicAfterInteraction,true);
+document.addEventListener('keydown',retryHeaderMusicAfterInteraction,true);
 
 // PIN + dekripsi data akun (AES-GCM, kunci dari PBKDF2)
 const D={s:'A7gk+6RlNl2JeLEUVg2lSA==',i:'OiK2VdKslj3KLMYt',c:'w2Zuz737E6P6pHFCA0vzXZaQybk7uEFomEDMB4J05UF4JknWgDqkC8Wq3WrWvG9PKshMn0b9Qmf41niZXipXpLjd+6K7kn6T+XtXmvJ0leixhktnvW6x+qJl67vNq0PF0PBaUvx+0Efn0cZV2oQBQfWmUj6ZSs4H20ouhw==',n:300000};

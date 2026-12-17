@@ -1243,84 +1243,162 @@ body.pv:not(.unlocked) #personal .lockc {
   }
   @media(prefers-reduced-motion:reduce) {.explore-card {transition:none}.explore-card:hover {transform:none}}
 
-  /* Liquid glass treatment for the Explore experience */
-  .explore-index {
-    position:relative;
-    isolation:isolate;
+  /* Bold studio-index direction: hard contrast, vivid vermilion, and tactile print-like surfaces. */
+  body:has(.explore-index.is-active),body:has(.explore-content.is-active) {
+    background:#15171a;
+    color:#f5f5f2;
   }
+  body:has(.explore-index.is-active)::before,body:has(.explore-content.is-active)::before {opacity:0}
+  body:has(.explore-index.is-active) .blobs,body:has(.explore-content.is-active) .blobs,
+  body:has(.explore-index.is-active) #stars,body:has(.explore-content.is-active) #stars {display:none}
+  body:has(.explore-index.is-active) .mobile-dock,body:has(.explore-content.is-active) .mobile-dock {
+    border-color:rgba(245,245,242,.24);
+    background:rgba(25,27,30,.94);
+    box-shadow:0 12px 36px rgba(0,0,0,.38);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+  }
+  body:has(.explore-index.is-active) .dock-indicator,body:has(.explore-content.is-active) .dock-indicator {
+    border-color:#ff5b35;
+    border-radius:16px;
+    background:#ff5b35;
+    box-shadow:none;
+  }
+  body:has(.explore-index.is-active) .mobile-dock a,body:has(.explore-content.is-active) .mobile-dock a {color:#f5f5f2}
+  body:has(.explore-index.is-active) .music-float,body:has(.explore-content.is-active) .music-float {
+    border-color:rgba(245,245,242,.28);
+    border-radius:50%;
+    background:#202226;
+    box-shadow:0 8px 24px rgba(0,0,0,.32);
+  }
+  .explore-index,.explore-content {color:#f5f5f2}
+  .explore-index {padding-top:34px}
   .explore-poster {
-    min-height:clamp(320px,54vw,500px);
-    border:1px solid rgba(255,255,255,.36);
-    border-radius:32px;
-    box-shadow:inset 0 1px 1px rgba(255,255,255,.48),inset 0 -30px 70px rgba(2,8,23,.22),0 28px 72px rgba(0,0,0,.32);
+    min-height:clamp(330px,42vw,440px);
+    align-items:center;
+    padding:clamp(22px,4vw,48px);
+    border:0;
+    border-radius:8px;
+    background:#ff5b35;
+    box-shadow:10px 10px 0 #f5f5f2;
   }
   .explore-poster::before {
-    filter:saturate(.82);
-    transform:scale(1.025);
+    inset:0 0 0 46%;
+    z-index:-2;
+    background:linear-gradient(90deg,#ff5b35 0%,rgba(255,91,53,.1) 24%,rgba(21,23,26,.08) 100%),url("Music%20Lyrics%20-%20Ingredients/CD.jpg") center 44%/cover;
   }
-  .explore-poster::after {
-    inset:10px;
-    border:1px solid rgba(255,255,255,.2);
-    border-radius:25px;
-    background:linear-gradient(145deg,rgba(255,255,255,.1),transparent 38%,rgba(50,212,255,.05));
-    box-shadow:inset 0 1px rgba(255,255,255,.2);
+  .explore-poster::after {display:none}
+  .poster-copy {max-width:560px}
+  .poster-eyebrow,.explore-kicker {color:#15171a;letter-spacing:.15em}
+  .poster-title {
+    max-width:600px;
+    color:#15171a;
+    background:none;
+    -webkit-text-fill-color:#15171a;
+    font-size:clamp(3.1rem,9vw,7rem);
+    font-weight:850;
+    letter-spacing:-.09em;
+    line-height:.83;
   }
-  .poster-copy {
-    max-width:620px;
-    padding:clamp(20px,4vw,34px);
-    border:1px solid rgba(255,255,255,.34);
-    border-radius:25px;
-    background:linear-gradient(135deg,rgba(255,255,255,.19),rgba(255,255,255,.06) 48%,rgba(25,118,255,.12));
-    box-shadow:inset 0 1px 1px rgba(255,255,255,.4),0 18px 48px rgba(0,0,0,.2);
-    backdrop-filter:blur(22px) saturate(140%);
-    -webkit-backdrop-filter:blur(22px) saturate(140%);
-  }
-  .poster-eyebrow,.explore-kicker {color:#fff}
-  .poster-title {font-size:clamp(2.5rem,7.6vw,5.8rem)}
-  .poster-description {color:rgba(255,255,255,.86)}
+  .poster-description {max-width:370px;color:#292b2e;font-weight:550}
   .explore-search-wrap {
-    position:relative;
-    border:1px solid rgba(255,255,255,.34);
-    border-radius:22px;
-    background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.055) 58%,rgba(25,118,255,.09));
-    box-shadow:inset 0 1px 1px rgba(255,255,255,.38),0 15px 36px rgba(0,0,0,.18);
-    backdrop-filter:blur(24px) saturate(150%);
-    -webkit-backdrop-filter:blur(24px) saturate(150%);
+    max-width:680px;
+    margin:38px 0 48px;
+    padding:12px 4px;
+    border:0;
+    border-bottom:1px solid rgba(245,245,242,.45);
+    border-radius:0;
+    background:transparent;
+    box-shadow:none;
   }
-  .explore-search-wrap:focus-within {border-color:rgba(255,255,255,.64);box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 0 0 3px rgba(50,212,255,.1),0 15px 36px rgba(0,0,0,.2)}
+  .explore-search-wrap svg {stroke:#ff5b35}
+  .explore-search {color:#f5f5f2}
+  .explore-search::placeholder {color:#92969d}
+  .explore-search-wrap:focus-within {border-color:#ff5b35;box-shadow:none}
+  .explore-heading-row {margin-bottom:20px}
+  .explore-heading-row h2 {
+    color:#f5f5f2;
+    font-size:clamp(2rem,5vw,3.1rem);
+    letter-spacing:-.065em;
+  }
+  .explore-heading-row h2::after {display:none}
+  .explore-count {color:#a5a8ad}
+  .explore-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
   .explore-card {
-    border:1px solid rgba(255,255,255,.27);
-    border-radius:24px;
-    background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.045) 52%,rgba(25,118,255,.075));
-    box-shadow:inset 0 1px 1px rgba(255,255,255,.3),0 18px 42px rgba(0,0,0,.2);
-    backdrop-filter:blur(22px) saturate(140%);
-    -webkit-backdrop-filter:blur(22px) saturate(140%);
+    border:1px solid rgba(245,245,242,.2);
+    border-radius:8px;
+    color:#f5f5f2;
+    background:#202226;
+    box-shadow:5px 5px 0 rgba(245,245,242,.12);
+    transition:transform .22s,border-color .22s,box-shadow .22s;
   }
-  .explore-card:hover {transform:translateY(-5px);border-color:rgba(255,255,255,.54);background:linear-gradient(145deg,rgba(255,255,255,.19),rgba(255,255,255,.07) 52%,rgba(25,118,255,.12))}
-  .explore-card-preview {isolation:isolate}
-  .explore-card[data-kind="projects"] .explore-card-preview {background:linear-gradient(145deg,rgba(25,118,255,.75),rgba(7,30,73,.6) 65%)}
-  .explore-card[data-kind="websites"] .explore-card-preview {background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(4,19,44,.86))}
-  .explore-card[data-kind="presets-am"] .explore-card-preview {background:linear-gradient(130deg,rgba(7,30,73,.7),rgba(25,118,255,.56) 55%,rgba(50,212,255,.34))}
-  .explore-card[data-kind="editing"] .explore-card-preview {background:rgba(2,8,23,.42)}
-  .explore-card[data-kind="contact"] .explore-card-preview {background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(7,30,73,.6))}
-  .explore-card-info {background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(2,8,23,.08))}
-  .explore-card-info p,.explore-count {color:rgba(255,255,255,.72)}
-  .explore-open {color:#fff}
+  .explore-card:hover {
+    transform:translate(-3px,-3px);
+    border-color:#ff5b35;
+    background:#202226;
+    box-shadow:8px 8px 0 #ff5b35;
+  }
+  .explore-card-preview {min-height:180px;border-bottom:1px solid rgba(245,245,242,.16)}
+  .explore-card[data-kind="projects"] .explore-card-preview {background:#ff5b35}
+  .explore-card[data-kind="websites"] .explore-card-preview {background:#2a2c30}
+  .explore-card[data-kind="presets-am"] .explore-card-preview {background:#33363b}
+  .explore-card[data-kind="editing"] .explore-card-preview {background:#27292d}
+  .explore-card[data-kind="contact"] .explore-card-preview {background:#303237}
+  .preview-project-title {color:#15171a}
+  .preview-project-note {color:rgba(21,23,26,.78)}
+  .preview-site-row {border-color:rgba(245,245,242,.18);border-radius:4px;background:#202226;color:#f5f5f2}
+  .preview-site-row span:last-child {color:#ff5b35}
+  .preview-contact-links span {border-color:rgba(245,245,242,.34);border-radius:4px;background:rgba(21,23,26,.24)}
+  .explore-card-info {padding:19px}
+  .explore-card-info h3 {color:#f5f5f2;font-size:1.1rem;letter-spacing:-.035em}
+  .explore-card-info p {color:#b2b4b8}
+  .explore-open {color:#ff7655}
+  .explore-content {padding-top:118px}
+  .explore-content h2 {color:#f5f5f2}
+  .explore-content h2::after {background:#ff5b35}
   .explore-content .card,.explore-back {
-    border-color:rgba(255,255,255,.28);
-    background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.045) 58%,rgba(25,118,255,.08));
-    box-shadow:inset 0 1px 1px rgba(255,255,255,.3),0 16px 38px rgba(0,0,0,.18);
-    backdrop-filter:blur(20px) saturate(140%);
-    -webkit-backdrop-filter:blur(20px) saturate(140%);
+    border-color:rgba(245,245,242,.2);
+    border-radius:8px;
+    color:#f5f5f2;
+    background:#202226;
+    box-shadow:5px 5px 0 rgba(245,245,242,.1);
+    backdrop-filter:none;
+    -webkit-backdrop-filter:none;
   }
-  .explore-back:hover {border-color:rgba(255,255,255,.56);background:rgba(255,255,255,.17)}
-  .explore-card:focus-visible,.explore-search:focus-visible,.explore-back:focus-visible {outline:2px solid rgba(255,255,255,.9);outline-offset:4px}
+  .explore-back:hover {border-color:#ff5b35;background:#292b2f}
+  .explore-card:focus-visible,.explore-search:focus-visible,.explore-back:focus-visible {outline:2px solid #ff5b35;outline-offset:4px}
+  @media(min-width:900px) {
+    .explore-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+    .explore-card[data-kind="projects"] {grid-row:span 2}
+    .explore-card[data-kind="projects"] .explore-card-preview {min-height:250px}
+  }
   @media(max-width:600px) {
-    .explore-poster {min-height:360px;border-radius:27px}
-    .poster-copy {padding:19px;border-radius:21px}
-    .explore-card {border-radius:20px}
-    .explore-card-info {background:linear-gradient(135deg,rgba(255,255,255,.035),rgba(2,8,23,.08))}
+    .explore-index {padding-top:24px}
+    .explore-poster {min-height:380px;padding:20px;border-radius:6px;box-shadow:6px 6px 0 #f5f5f2}
+    .explore-poster::before {
+      inset:0 0 auto;
+      height:48%;
+      background:linear-gradient(180deg,rgba(21,23,26,.04),#ff5b35 94%),url("Music%20Lyrics%20-%20Ingredients/CD.jpg") center/cover;
+    }
+    .poster-copy {align-self:flex-end;padding:0 5px 7px}
+    .poster-eyebrow {margin-bottom:10px}
+    .poster-title {font-size:clamp(3rem,15vw,4.8rem)}
+    .poster-description {margin-top:14px;font-size:.9rem}
+    .explore-search-wrap {margin:30px 0 36px}
+    .explore-grid {grid-template-columns:1fr;gap:14px}
+    .explore-card {grid-template-columns:40% 1fr;border-radius:7px;box-shadow:4px 4px 0 rgba(245,245,242,.12)}
+    .explore-card:hover {box-shadow:6px 6px 0 #ff5b35}
+    .explore-card-preview,.explore-card[data-kind="projects"] .explore-card-preview,.explore-card[data-kind="presets-am"] .explore-card-preview,.explore-card[data-kind="editing"] .explore-card-preview,.explore-card[data-kind="contact"] .explore-card-preview {min-height:160px}
+    .explore-card[data-kind="websites"] .explore-card-preview {gap:6px;padding:10px}
+    .preview-site-row {padding:6px;font-size:.64rem}
+    .preview-project-title,.preview-preset {font-size:1.15rem}
+    .preview-edit-image {height:100%;min-height:160px}
+    .explore-card-info {justify-content:center;padding:13px}
+    .explore-card-info h3 {font-size:.98rem}
+    .explore-card-info p {font-size:.76rem}
+    .explore-open {margin-top:10px;font-size:.7rem}
   }
+  @media(prefers-reduced-motion:reduce) {.explore-card {transition:none}.explore-card:hover {transform:none}}
 		  </style>
  </head>
  <body>

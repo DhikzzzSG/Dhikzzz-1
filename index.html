@@ -1242,7 +1242,86 @@ body.pv:not(.unlocked) #personal .lockc {
     .explore-content .grid {grid-template-columns:1fr}
   }
   @media(prefers-reduced-motion:reduce) {.explore-card {transition:none}.explore-card:hover {transform:none}}
-	  </style>
+
+  /* Liquid glass treatment for the Explore experience */
+  .explore-index {
+    position:relative;
+    isolation:isolate;
+  }
+  .explore-poster {
+    min-height:clamp(320px,54vw,500px);
+    border:1px solid rgba(255,255,255,.36);
+    border-radius:32px;
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.48),inset 0 -30px 70px rgba(2,8,23,.22),0 28px 72px rgba(0,0,0,.32);
+  }
+  .explore-poster::before {
+    filter:saturate(.82);
+    transform:scale(1.025);
+  }
+  .explore-poster::after {
+    inset:10px;
+    border:1px solid rgba(255,255,255,.2);
+    border-radius:25px;
+    background:linear-gradient(145deg,rgba(255,255,255,.1),transparent 38%,rgba(50,212,255,.05));
+    box-shadow:inset 0 1px rgba(255,255,255,.2);
+  }
+  .poster-copy {
+    max-width:620px;
+    padding:clamp(20px,4vw,34px);
+    border:1px solid rgba(255,255,255,.34);
+    border-radius:25px;
+    background:linear-gradient(135deg,rgba(255,255,255,.19),rgba(255,255,255,.06) 48%,rgba(25,118,255,.12));
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.4),0 18px 48px rgba(0,0,0,.2);
+    backdrop-filter:blur(22px) saturate(140%);
+    -webkit-backdrop-filter:blur(22px) saturate(140%);
+  }
+  .poster-eyebrow,.explore-kicker {color:#fff}
+  .poster-title {font-size:clamp(2.5rem,7.6vw,5.8rem)}
+  .poster-description {color:rgba(255,255,255,.86)}
+  .explore-search-wrap {
+    position:relative;
+    border:1px solid rgba(255,255,255,.34);
+    border-radius:22px;
+    background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.055) 58%,rgba(25,118,255,.09));
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.38),0 15px 36px rgba(0,0,0,.18);
+    backdrop-filter:blur(24px) saturate(150%);
+    -webkit-backdrop-filter:blur(24px) saturate(150%);
+  }
+  .explore-search-wrap:focus-within {border-color:rgba(255,255,255,.64);box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 0 0 3px rgba(50,212,255,.1),0 15px 36px rgba(0,0,0,.2)}
+  .explore-card {
+    border:1px solid rgba(255,255,255,.27);
+    border-radius:24px;
+    background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.045) 52%,rgba(25,118,255,.075));
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.3),0 18px 42px rgba(0,0,0,.2);
+    backdrop-filter:blur(22px) saturate(140%);
+    -webkit-backdrop-filter:blur(22px) saturate(140%);
+  }
+  .explore-card:hover {transform:translateY(-5px);border-color:rgba(255,255,255,.54);background:linear-gradient(145deg,rgba(255,255,255,.19),rgba(255,255,255,.07) 52%,rgba(25,118,255,.12))}
+  .explore-card-preview {isolation:isolate}
+  .explore-card[data-kind="projects"] .explore-card-preview {background:linear-gradient(145deg,rgba(25,118,255,.75),rgba(7,30,73,.6) 65%)}
+  .explore-card[data-kind="websites"] .explore-card-preview {background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(4,19,44,.86))}
+  .explore-card[data-kind="presets-am"] .explore-card-preview {background:linear-gradient(130deg,rgba(7,30,73,.7),rgba(25,118,255,.56) 55%,rgba(50,212,255,.34))}
+  .explore-card[data-kind="editing"] .explore-card-preview {background:rgba(2,8,23,.42)}
+  .explore-card[data-kind="contact"] .explore-card-preview {background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(7,30,73,.6))}
+  .explore-card-info {background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(2,8,23,.08))}
+  .explore-card-info p,.explore-count {color:rgba(255,255,255,.72)}
+  .explore-open {color:#fff}
+  .explore-content .card,.explore-back {
+    border-color:rgba(255,255,255,.28);
+    background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.045) 58%,rgba(25,118,255,.08));
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.3),0 16px 38px rgba(0,0,0,.18);
+    backdrop-filter:blur(20px) saturate(140%);
+    -webkit-backdrop-filter:blur(20px) saturate(140%);
+  }
+  .explore-back:hover {border-color:rgba(255,255,255,.56);background:rgba(255,255,255,.17)}
+  .explore-card:focus-visible,.explore-search:focus-visible,.explore-back:focus-visible {outline:2px solid rgba(255,255,255,.9);outline-offset:4px}
+  @media(max-width:600px) {
+    .explore-poster {min-height:360px;border-radius:27px}
+    .poster-copy {padding:19px;border-radius:21px}
+    .explore-card {border-radius:20px}
+    .explore-card-info {background:linear-gradient(135deg,rgba(255,255,255,.035),rgba(2,8,23,.08))}
+  }
+		  </style>
  </head>
  <body>
   <svg aria-hidden="true" height="0" style="position:absolute" width="0">

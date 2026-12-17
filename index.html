@@ -1243,160 +1243,226 @@ body.pv:not(.unlocked) #personal .lockc {
   }
   @media(prefers-reduced-motion:reduce) {.explore-card {transition:none}.explore-card:hover {transform:none}}
 
-  /* Bold studio-index direction: hard contrast, vivid vermilion, and tactile print-like surfaces. */
+  /* Cosmic glass presentation inspired by the supplied Dhikzzz reference. */
   body:has(.explore-index.is-active),body:has(.explore-content.is-active) {
-    background:#15171a;
-    color:#f5f5f2;
+    color:#eff6ff;
+    background:#020817 url("/public/explore-nebula.png") center top/cover fixed no-repeat;
   }
   body:has(.explore-index.is-active)::before,body:has(.explore-content.is-active)::before {opacity:0}
   body:has(.explore-index.is-active) .blobs,body:has(.explore-content.is-active) .blobs,
   body:has(.explore-index.is-active) #stars,body:has(.explore-content.is-active) #stars {display:none}
+  .explore-index,.explore-content {color:#eff6ff}
+  .explore-index {width:min(100%,1040px);padding:20px 20px 132px}
+  .explore-topbar {
+    position:relative;
+    z-index:5;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    min-height:64px;
+    margin-bottom:24px;
+    padding:8px 10px 8px 20px;
+    border:1px solid rgba(117,190,255,.78);
+    border-radius:999px;
+    background:linear-gradient(110deg,rgba(21,81,175,.72),rgba(3,13,39,.8) 64%,rgba(3,13,39,.56));
+    box-shadow:inset 0 1px rgba(255,255,255,.38),0 0 26px rgba(28,120,255,.25);
+    backdrop-filter:blur(18px) saturate(140%);
+    -webkit-backdrop-filter:blur(18px) saturate(140%);
+  }
+  .explore-brand {display:flex;align-items:center;gap:10px;color:#eff6ff;text-decoration:none;font-size:1.35rem;font-weight:800;letter-spacing:-.04em}
+  .explore-brand-mark {width:30px;height:30px;fill:#73dfff;filter:drop-shadow(0 0 9px #168cff)}
+  .explore-actions {display:flex;align-items:center;gap:10px}
+  .explore-top-icon,.explore-menu summary {
+    display:grid;
+    width:44px;
+    height:44px;
+    place-items:center;
+    border:1px solid rgba(134,192,255,.88);
+    border-radius:50%;
+    color:#eff6ff;
+    background:radial-gradient(circle at 28% 20%,rgba(120,190,255,.62),rgba(13,49,112,.82) 46%,rgba(2,10,31,.94));
+    box-shadow:inset 0 1px 5px rgba(255,255,255,.48),0 0 16px rgba(24,123,255,.35);
+    cursor:pointer;
+  }
+  .explore-top-icon svg,.explore-menu summary svg {width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .explore-menu {position:relative}
+  .explore-menu summary {list-style:none}
+  .explore-menu summary::-webkit-details-marker {display:none}
+  .explore-menu-panel {
+    position:absolute;
+    top:52px;
+    right:0;
+    display:grid;
+    min-width:150px;
+    gap:4px;
+    padding:8px;
+    border:1px solid rgba(117,190,255,.68);
+    border-radius:18px;
+    background:rgba(3,15,43,.96);
+    box-shadow:0 12px 30px rgba(0,0,0,.42);
+    backdrop-filter:blur(16px);
+  }
+  .explore-menu-panel a {padding:10px 12px;border-radius:10px;color:#eff6ff;text-decoration:none}
+  .explore-menu-panel a:hover,.explore-menu-panel a:focus-visible {background:rgba(39,117,255,.3);outline:none}
+  .explore-poster {
+    position:relative;
+    display:flex;
+    min-height:clamp(300px,39vw,390px);
+    align-items:center;
+    overflow:hidden;
+    padding:clamp(24px,4vw,42px);
+    border:1px solid rgba(96,186,255,.7);
+    border-radius:28px;
+    isolation:isolate;
+    background:#03102c;
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.28),0 0 26px rgba(15,107,255,.22);
+  }
+  .explore-poster::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:-2;
+    background:linear-gradient(90deg,rgba(2,8,23,.94),rgba(2,8,23,.82) 42%,rgba(2,8,23,.04) 100%),url("/public/explore-nebula.png") center/cover;
+    opacity:.95;
+  }
+  .explore-poster::after {content:"";position:absolute;inset:8px;z-index:-1;border:1px solid rgba(151,207,255,.23);border-radius:22px;pointer-events:none}
+  .poster-copy {max-width:500px}
+  .poster-eyebrow {display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:7px 13px;border:1px solid #38cfff;border-radius:999px;color:#eff6ff;font-size:.85rem;font-weight:700;letter-spacing:.02em;background:rgba(2,26,67,.76)}
+  .poster-eyebrow::before {content:"✦";color:#f4d573;font-size:1rem}
+  .poster-title {margin:0;color:#eff6ff;background:none;-webkit-text-fill-color:#eff6ff;font-size:clamp(2.7rem,7.2vw,5.5rem);font-weight:850;letter-spacing:-.065em;line-height:.91;text-wrap:balance}
+  .poster-title span {display:block;color:#20aaff;background:linear-gradient(90deg,#32dcff,#167eff 75%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-style:italic}
+  .poster-description {max-width:420px;margin:16px 0 0;padding-left:14px;border-left:3px solid #35cfff;color:#dbeaff;font-size:1rem;line-height:1.45}
+  .explore-search-wrap {
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin:22px 2px 26px;
+    padding:7px 8px 7px 16px;
+    border:1px solid rgba(157,202,255,.8);
+    border-radius:999px;
+    background:linear-gradient(105deg,rgba(17,46,101,.84),rgba(2,12,34,.82) 58%,rgba(7,47,112,.75));
+    box-shadow:inset 0 1px rgba(255,255,255,.3),0 0 18px rgba(29,126,255,.18);
+    backdrop-filter:blur(12px);
+  }
+  .explore-search-wrap>svg {width:24px;height:24px;flex:none;stroke:#dceaff;fill:none;stroke-width:2}
+  .explore-search {width:100%;min-height:38px;border:0;outline:0;background:transparent;color:#eff6ff;font:inherit}
+  .explore-search::placeholder {color:#b2c9ee}
+  .explore-search-submit {display:grid;width:40px;height:40px;flex:none;place-items:center;border:1px solid #85e9ff;border-radius:50%;color:#fff;background:radial-gradient(circle at 30% 22%,#52dcff,#1684ff 53%,#0752da);box-shadow:inset 0 1px 4px rgba(255,255,255,.8),0 0 15px rgba(27,158,255,.68);cursor:pointer}
+  .explore-search-submit svg {width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .explore-search-wrap:focus-within {border-color:#44ddff;box-shadow:0 0 0 3px rgba(45,198,255,.18),0 0 24px rgba(29,126,255,.3)}
+  .explore-heading-row {display:flex;align-items:end;justify-content:space-between;gap:16px;margin:0 0 14px}
+  .explore-heading-row h2 {margin:0;color:#eff6ff;font-size:clamp(1.45rem,4vw,2rem);letter-spacing:-.045em}
+  .explore-heading-row h2::after {display:none}
+  .explore-count {color:#b6ccef;font-size:.78rem}
+  .explore-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .explore-card {
+    display:grid;
+    min-width:0;
+    min-height:126px;
+    grid-template-columns:42% minmax(0,1fr);
+    align-items:center;
+    overflow:hidden;
+    padding:0;
+    border:1px solid rgba(145,196,255,.76);
+    border-radius:24px;
+    color:#eff6ff;
+    background:linear-gradient(130deg,rgba(46,113,222,.48),rgba(4,17,49,.89) 54%,rgba(12,63,143,.54));
+    box-shadow:inset 0 1px 2px rgba(255,255,255,.34),0 0 18px rgba(21,112,255,.2);
+    text-align:left;
+    cursor:pointer;
+    transition:transform .2s,border-color .2s,box-shadow .2s;
+    backdrop-filter:blur(11px);
+    -webkit-backdrop-filter:blur(11px);
+  }
+  .explore-card:hover {transform:translateY(-2px);border-color:#50d6ff;box-shadow:inset 0 1px 2px rgba(255,255,255,.44),0 0 25px rgba(25,154,255,.38)}
+  .explore-card:focus-visible,.explore-search:focus-visible,.explore-back:focus-visible,.explore-top-icon:focus-visible {outline:2px solid #7beaff;outline-offset:3px}
+  .explore-card-preview {position:relative;display:grid;min-height:100%;place-items:center;overflow:hidden;padding:12px;background:radial-gradient(ellipse at 45% 80%,rgba(20,133,255,.62),transparent 66%)}
+  .explore-card-preview::after {position:absolute;inset:0;content:"";background:linear-gradient(135deg,rgba(255,255,255,.18),transparent 24%,transparent 80%,rgba(20,128,255,.2));pointer-events:none}
+  .explore-card-preview>*:not(.category-icon) {display:none}
+  .category-icon {position:relative;z-index:1;width:clamp(42px,10vw,66px);height:clamp(42px,10vw,66px);fill:none;stroke:#56d8ff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 7px rgba(19,126,255,.96))}
+  .explore-card[data-kind="projects"] .category-icon,.explore-card[data-kind="contact"] .category-icon {fill:rgba(19,121,255,.22)}
+  .explore-card-info {display:flex;min-width:0;flex-direction:column;justify-content:center;padding:10px 8px 10px 0}
+  .explore-card-info h3 {margin:0 0 5px;color:#f5f8ff;font-size:clamp(.84rem,2.7vw,1.1rem);letter-spacing:-.035em}
+  .explore-card-info p {margin:0;color:#c6d9f5;font-size:clamp(.68rem,2vw,.84rem);line-height:1.35}
+  .explore-open {display:none}
+  .explore-personal-card {
+    display:grid;
+    grid-template-columns:auto 1fr auto;
+    align-items:center;
+    gap:14px;
+    margin-top:18px;
+    padding:16px 18px;
+    border:1px solid rgba(117,198,255,.82);
+    border-radius:25px;
+    color:#eff6ff;
+    background:linear-gradient(115deg,rgba(8,37,96,.9),rgba(2,10,31,.78) 48%,rgba(12,88,187,.7));
+    box-shadow:inset 0 1px 2px rgba(255,255,255,.34),0 0 22px rgba(23,123,255,.24);
+    text-decoration:none;
+    backdrop-filter:blur(12px);
+  }
+  .personal-avatar-art {display:grid;width:74px;height:74px;place-items:center;border:1px solid #5abaff;border-radius:50%;color:#51caff;background:radial-gradient(circle at 30% 20%,rgba(55,165,255,.7),rgba(2,18,55,.96) 70%);box-shadow:0 0 20px rgba(36,136,255,.5)}
+  .personal-avatar-art svg {width:48px;height:48px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .personal-copy strong {display:block;margin-bottom:5px;font-size:1.05rem}
+  .personal-copy span {display:block;color:#c6d9f5;font-size:.78rem;line-height:1.4}
+  .personal-login {display:flex;align-items:center;gap:8px;padding:10px 13px;border:1px solid #63ddff;border-radius:999px;color:#d8f7ff;font-size:.85rem;font-weight:700;background:rgba(12,95,201,.5);box-shadow:0 0 15px rgba(36,153,255,.3)}
+  .explore-content {padding-top:118px}
+  .explore-content h2 {color:#eff6ff}
+  .explore-content .card,.explore-back {border-color:rgba(145,196,255,.6);border-radius:18px;color:#eff6ff;background:linear-gradient(135deg,rgba(43,104,202,.45),rgba(3,15,43,.9));box-shadow:inset 0 1px rgba(255,255,255,.2),0 0 18px rgba(21,112,255,.2);backdrop-filter:blur(12px)}
+  .explore-back:hover {border-color:#57d8ff;background:rgba(24,79,163,.8)}
+  .explore-card:focus-visible,.explore-search:focus-visible,.explore-back:focus-visible {outline:2px solid #7beaff;outline-offset:3px}
   body:has(.explore-index.is-active) .mobile-dock,body:has(.explore-content.is-active) .mobile-dock {
-    border-color:rgba(245,245,242,.24);
-    background:rgba(25,27,30,.94);
-    box-shadow:0 12px 36px rgba(0,0,0,.38);
+    bottom:calc(14px + env(safe-area-inset-bottom));
+    border-color:rgba(142,192,255,.76);
+    border-radius:999px;
+    background:linear-gradient(105deg,rgba(16,46,103,.87),rgba(2,10,31,.93) 55%,rgba(14,74,157,.84));
+    box-shadow:inset 0 1px rgba(255,255,255,.32),0 0 24px rgba(21,112,255,.28);
     backdrop-filter:blur(18px);
     -webkit-backdrop-filter:blur(18px);
   }
-  body:has(.explore-index.is-active) .dock-indicator,body:has(.explore-content.is-active) .dock-indicator {
-    border-color:#ff5b35;
-    border-radius:16px;
-    background:#ff5b35;
-    box-shadow:none;
-  }
-  body:has(.explore-index.is-active) .mobile-dock a,body:has(.explore-content.is-active) .mobile-dock a {color:#f5f5f2}
-  body:has(.explore-index.is-active) .music-float,body:has(.explore-content.is-active) .music-float {
-    border-color:rgba(245,245,242,.28);
-    border-radius:50%;
-    background:#202226;
-    box-shadow:0 8px 24px rgba(0,0,0,.32);
-  }
-  .explore-index,.explore-content {color:#f5f5f2}
-  .explore-index {padding-top:34px}
-  .explore-poster {
-    min-height:clamp(330px,42vw,440px);
-    align-items:center;
-    padding:clamp(22px,4vw,48px);
-    border:0;
-    border-radius:8px;
-    background:#ff5b35;
-    box-shadow:10px 10px 0 #f5f5f2;
-  }
-  .explore-poster::before {
-    inset:0 0 0 46%;
-    z-index:-2;
-    background:linear-gradient(90deg,#ff5b35 0%,rgba(255,91,53,.1) 24%,rgba(21,23,26,.08) 100%),url("Music%20Lyrics%20-%20Ingredients/CD.jpg") center 44%/cover;
-  }
-  .explore-poster::after {display:none}
-  .poster-copy {max-width:560px}
-  .poster-eyebrow,.explore-kicker {color:#15171a;letter-spacing:.15em}
-  .poster-title {
-    max-width:600px;
-    color:#15171a;
-    background:none;
-    -webkit-text-fill-color:#15171a;
-    font-size:clamp(3.1rem,9vw,7rem);
-    font-weight:850;
-    letter-spacing:-.09em;
-    line-height:.83;
-  }
-  .poster-description {max-width:370px;color:#292b2e;font-weight:550}
-  .explore-search-wrap {
-    max-width:680px;
-    margin:38px 0 48px;
-    padding:12px 4px;
-    border:0;
-    border-bottom:1px solid rgba(245,245,242,.45);
-    border-radius:0;
-    background:transparent;
-    box-shadow:none;
-  }
-  .explore-search-wrap svg {stroke:#ff5b35}
-  .explore-search {color:#f5f5f2}
-  .explore-search::placeholder {color:#92969d}
-  .explore-search-wrap:focus-within {border-color:#ff5b35;box-shadow:none}
-  .explore-heading-row {margin-bottom:20px}
-  .explore-heading-row h2 {
-    color:#f5f5f2;
-    font-size:clamp(2rem,5vw,3.1rem);
-    letter-spacing:-.065em;
-  }
-  .explore-heading-row h2::after {display:none}
-  .explore-count {color:#a5a8ad}
-  .explore-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-  .explore-card {
-    border:1px solid rgba(245,245,242,.2);
-    border-radius:8px;
-    color:#f5f5f2;
-    background:#202226;
-    box-shadow:5px 5px 0 rgba(245,245,242,.12);
-    transition:transform .22s,border-color .22s,box-shadow .22s;
-  }
-  .explore-card:hover {
-    transform:translate(-3px,-3px);
-    border-color:#ff5b35;
-    background:#202226;
-    box-shadow:8px 8px 0 #ff5b35;
-  }
-  .explore-card-preview {min-height:180px;border-bottom:1px solid rgba(245,245,242,.16)}
-  .explore-card[data-kind="projects"] .explore-card-preview {background:#ff5b35}
-  .explore-card[data-kind="websites"] .explore-card-preview {background:#2a2c30}
-  .explore-card[data-kind="presets-am"] .explore-card-preview {background:#33363b}
-  .explore-card[data-kind="editing"] .explore-card-preview {background:#27292d}
-  .explore-card[data-kind="contact"] .explore-card-preview {background:#303237}
-  .preview-project-title {color:#15171a}
-  .preview-project-note {color:rgba(21,23,26,.78)}
-  .preview-site-row {border-color:rgba(245,245,242,.18);border-radius:4px;background:#202226;color:#f5f5f2}
-  .preview-site-row span:last-child {color:#ff5b35}
-  .preview-contact-links span {border-color:rgba(245,245,242,.34);border-radius:4px;background:rgba(21,23,26,.24)}
-  .explore-card-info {padding:19px}
-  .explore-card-info h3 {color:#f5f5f2;font-size:1.1rem;letter-spacing:-.035em}
-  .explore-card-info p {color:#b2b4b8}
-  .explore-open {color:#ff7655}
-  .explore-content {padding-top:118px}
-  .explore-content h2 {color:#f5f5f2}
-  .explore-content h2::after {background:#ff5b35}
-  .explore-content .card,.explore-back {
-    border-color:rgba(245,245,242,.2);
-    border-radius:8px;
-    color:#f5f5f2;
-    background:#202226;
-    box-shadow:5px 5px 0 rgba(245,245,242,.1);
-    backdrop-filter:none;
-    -webkit-backdrop-filter:none;
-  }
-  .explore-back:hover {border-color:#ff5b35;background:#292b2f}
-  .explore-card:focus-visible,.explore-search:focus-visible,.explore-back:focus-visible {outline:2px solid #ff5b35;outline-offset:4px}
+  body:has(.explore-index.is-active) .dock-indicator,body:has(.explore-content.is-active) .dock-indicator {border:1px solid #72eaff;border-radius:999px;background:linear-gradient(140deg,#39d5ff,#0678ff 62%,#0755d8);box-shadow:inset 0 1px 4px rgba(255,255,255,.65),0 0 19px rgba(35,171,255,.72)}
+  body:has(.explore-index.is-active) .mobile-dock a,body:has(.explore-content.is-active) .mobile-dock a {color:#e3eeff}
+  body:has(.explore-index.is-active) .music-float,body:has(.explore-content.is-active) .music-float {display:none}
   @media(min-width:900px) {
-    .explore-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-    .explore-card[data-kind="projects"] {grid-row:span 2}
-    .explore-card[data-kind="projects"] .explore-card-preview {min-height:250px}
+    .explore-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .explore-card {min-height:150px}
+    .explore-personal-card {grid-column:1/-1}
   }
   @media(max-width:600px) {
-    .explore-index {padding-top:24px}
-    .explore-poster {min-height:380px;padding:20px;border-radius:6px;box-shadow:6px 6px 0 #f5f5f2}
-    .explore-poster::before {
-      inset:0 0 auto;
-      height:48%;
-      background:linear-gradient(180deg,rgba(21,23,26,.04),#ff5b35 94%),url("Music%20Lyrics%20-%20Ingredients/CD.jpg") center/cover;
-    }
-    .poster-copy {align-self:flex-end;padding:0 5px 7px}
-    .poster-eyebrow {margin-bottom:10px}
-    .poster-title {font-size:clamp(3rem,15vw,4.8rem)}
-    .poster-description {margin-top:14px;font-size:.9rem}
-    .explore-search-wrap {margin:30px 0 36px}
-    .explore-grid {grid-template-columns:1fr;gap:14px}
-    .explore-card {grid-template-columns:40% 1fr;border-radius:7px;box-shadow:4px 4px 0 rgba(245,245,242,.12)}
-    .explore-card:hover {box-shadow:6px 6px 0 #ff5b35}
-    .explore-card-preview,.explore-card[data-kind="projects"] .explore-card-preview,.explore-card[data-kind="presets-am"] .explore-card-preview,.explore-card[data-kind="editing"] .explore-card-preview,.explore-card[data-kind="contact"] .explore-card-preview {min-height:160px}
-    .explore-card[data-kind="websites"] .explore-card-preview {gap:6px;padding:10px}
-    .preview-site-row {padding:6px;font-size:.64rem}
-    .preview-project-title,.preview-preset {font-size:1.15rem}
-    .preview-edit-image {height:100%;min-height:160px}
-    .explore-card-info {justify-content:center;padding:13px}
-    .explore-card-info h3 {font-size:.98rem}
-    .explore-card-info p {font-size:.76rem}
-    .explore-open {margin-top:10px;font-size:.7rem}
+    .explore-index {padding:14px 16px 138px}
+    .explore-topbar {min-height:58px;margin-bottom:18px;padding:6px 8px 6px 16px}
+    .explore-brand {font-size:1.2rem}
+    .explore-brand-mark {width:26px;height:26px}
+    .explore-actions {gap:8px}
+    .explore-top-icon,.explore-menu summary {width:40px;height:40px}
+    .explore-top-icon svg,.explore-menu summary svg {width:20px;height:20px}
+    .explore-poster {min-height:210px;padding:16px;border-radius:22px}
+    .explore-poster::before {background:linear-gradient(90deg,rgba(2,8,23,.96),rgba(2,8,23,.83) 47%,rgba(2,8,23,.12)),url("/public/explore-nebula.png") 57% center/cover}
+    .explore-poster::after {inset:6px;border-radius:17px}
+    .poster-copy {max-width:57%}
+    .poster-eyebrow {margin-bottom:10px;padding:6px 11px;font-size:.75rem}
+    .poster-title {font-size:clamp(2rem,8vw,2.5rem);line-height:.9}
+    .poster-description {margin-top:12px;font-size:.8rem;line-height:1.35}
+    .explore-search-wrap {gap:10px;margin:18px 0 22px;padding:6px 7px 6px 13px}
+    .explore-search-wrap>svg {width:21px;height:21px}
+    .explore-search {min-height:36px;font-size:.9rem}
+    .explore-search-submit {width:36px;height:36px}
+    .explore-heading-row {margin-bottom:11px}
+    .explore-heading-row h2 {font-size:1.35rem}
+    .explore-grid {gap:10px}
+    .explore-card {min-height:82px;grid-template-columns:39% minmax(0,1fr);border-radius:21px}
+    .explore-card-preview {padding:8px}
+    .category-icon {width:40px;height:40px}
+    .explore-card-info {padding:8px 6px 8px 0}
+    .explore-card-info h3 {font-size:.83rem}
+    .explore-card-info p {font-size:.68rem}
+    .explore-personal-card {gap:10px;margin-top:15px;padding:12px;border-radius:21px}
+    .personal-avatar-art {width:56px;height:56px}
+    .personal-avatar-art svg {width:38px;height:38px}
+    .personal-copy strong {font-size:.92rem}
+    .personal-copy span {font-size:.68rem}
+    .personal-login {gap:5px;padding:8px 9px;font-size:.72rem}
+    .explore-content {padding:98px 16px 30px}
+    .explore-content .grid {grid-template-columns:1fr}
   }
   @media(prefers-reduced-motion:reduce) {.explore-card {transition:none}.explore-card:hover {transform:none}}
 		  </style>
@@ -1450,22 +1516,41 @@ body.pv:not(.unlocked) #personal .lockc {
    </div>
   </section>
   <section aria-label="Jelajahi konten" class="app-page explore-index is-active" data-page="explore" id="exploreIndex">
+   <header class="explore-topbar">
+    <a class="explore-brand" href="#home" aria-label="Dhikzzz, kembali ke Home">
+     <svg class="explore-brand-mark" aria-hidden="true" viewBox="0 0 32 32"><path d="M16 1.5 19.7 12l10.8 4-10.8 3.8L16 30.5l-3.8-10.7L1.5 16l10.7-4L16 1.5Z"></path><path d="m26 2 1.4 3.2L31 6.5l-3.6 1.3L26 11l-1.3-3.2L21 6.5l3.7-1.3L26 2Z"></path></svg>
+     <span>Dhikzzz</span>
+    </a>
+    <div class="explore-actions">
+     <button class="explore-top-icon explore-search-trigger" type="button" aria-label="Cari kategori"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button>
+     <details class="explore-menu">
+      <summary aria-label="Buka navigasi utama"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></summary>
+      <nav class="explore-menu-panel" aria-label="Navigasi utama"><a href="#home">Home</a><a href="#explore">Explore</a><a href="#music">Music</a><a href="#profile">Profile</a></nav>
+     </details>
+    </div>
+   </header>
    <div class="explore-poster">
     <div class="poster-copy">
-     <p class="poster-eyebrow">Dhikzzz · ruang eksplorasi</p>
-     <h1 class="poster-title">Jelajahi yang kamu suka.</h1>
-     <p class="poster-description">Kumpulan proyek, situs, preset, dan karya visual dalam satu tempat. Pilih cerita yang ingin kamu buka.</p>
+     <p class="poster-eyebrow">Explore</p>
+     <h1 class="poster-title">Discover <span>Dhikzzz</span></h1>
+     <p class="poster-description">Jelajahi berbagai karya, fitur, dan koleksi terbaik dari Dhikzzz.</p>
     </div>
    </div>
-   <label class="explore-search-wrap" for="exploreSearch">
+   <div class="explore-search-wrap" role="search">
     <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
-    <input autocomplete="off" class="explore-search" id="exploreSearch" placeholder="Cari proyek, situs, preset…" type="search" aria-label="Cari konten Explore">
-   </label>
+    <input autocomplete="off" class="explore-search" id="exploreSearch" placeholder="Cari kategori…" type="search" aria-label="Cari konten Explore">
+    <button class="explore-search-submit" type="button" aria-label="Fokus ke pencarian"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"></path></svg></button>
+   </div>
    <div class="explore-heading-row">
-    <h2>Temukan sesuatu</h2>
+    <h2>Jelajahi kategori</h2>
     <span class="explore-count" id="exploreCount" aria-live="polite"></span>
    </div>
    <div class="explore-grid" id="exploreGrid"></div>
+   <a class="explore-personal-card" href="#profile">
+    <span class="personal-avatar-art" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="15" r="9"></circle><path d="M7 41c1.5-9 7.8-14 17-14s15.5 5 17 14H7Z"></path></svg></span>
+    <span class="personal-copy"><strong>Personal</strong><span>Akses halaman pribadi dengan PIN keamanan.</span></span>
+    <span class="personal-login">Masuk <span aria-hidden="true">→</span></span>
+   </a>
   </section>
   <section class="rv app-page explore-content" data-page="explore-detail" data-explore-id="projects" id="projects">
    <div class="explore-detail-heading"><button class="explore-back" type="button">← Kembali ke Explore</button></div>
@@ -2833,12 +2918,23 @@ const exploreCategories=[
  {id:'projects',title:'Projects',description:'Proyek yang sedang dibangun dan karya digital pilihan.',kind:'projects'},
  {id:'websites',title:'Websites',description:'Kumpulan situs dan alat yang sering digunakan.',kind:'websites'},
  {id:'presets-am',title:'Presets AM',description:'Preset Alight Motion dan hasil edit pilihan.',kind:'presets-am'},
- {id:'editing',title:'Editing',description:'Bahan visual dan elemen untuk proses editing.',kind:'editing'},
- {id:'contact',title:'Contact',description:'Temukan kanal untuk terhubung dan mengenal lebih jauh.',kind:'contact'}
-];
-function makePreview(category,section){
- const preview=document.createElement('div');preview.className='explore-card-preview';
- if(category.id==='projects'){
+ {id:'editing',title:'Editing',description:'Tools & hasil edit kreatif saya.',kind:'editing'},
+ {id:'music',title:'Music',description:'Dengarkan musik favoritmu.',kind:'music'},
+ {id:'contact',title:'Contact',description:'Hubungi saya dengan mudah.',kind:'contact'}
+ ];
+ function sectionForCategory(category){return document.querySelector(`[data-page="explore-detail"][data-explore-id="${category.id}"]`)||(category.id==='music'?document.querySelector('section.app-page[data-page="music"]'):null)}
+ function makePreview(category,section){
+  const preview=document.createElement('div');preview.className='explore-card-preview';
+  const iconPaths={
+   projects:'<path d="M6 22h52v26a5 5 0 0 1-5 5H11a5 5 0 0 1-5-5V22Z"/><path d="M6 22V13a5 5 0 0 1 5-5h15l8 9h19a5 5 0 0 1 5 5"/><path d="m32 28 3.5 7.2 8 1.2-5.8 5.6 1.4 8-7.1-3.8-7.1 3.8 1.4-8-5.8-5.6 8-1.2L32 28Z"/>',
+   websites:'<circle cx="32" cy="32" r="23"/><path d="M9 32h46M32 9c7 7 10 15 10 23S39 48 32 55M32 9c-7 7-10 15-10 23s3 16 10 23M14 20h36M14 44h36"/>',
+   'presets-am':'<path d="m15 48 25-25a7 7 0 0 1 10 10L25 58H15v-10Z"/><path d="m36 27 10 10M48 8l2.5 6.5L57 17l-6.5 2.5L48 26l-2.5-6.5L39 17l6.5-2.5L48 8ZM16 10l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5Z"/>',
+   editing:'<path d="M12 12h27v27H12zM39 21h9v27h-27v-9M12 12l-5-5M39 12l5-5M39 39l5 5"/>',
+   music:'<path d="M28 45V14l24-5v31M28 20l24-5"/><ellipse cx="18" cy="47" rx="10" ry="7"/><ellipse cx="42" cy="43" rx="10" ry="7"/>',
+   contact:'<rect x="8" y="14" width="48" height="36" rx="5"/><path d="m10 18 22 17 22-17"/>'
+  };
+  const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');icon.setAttribute('viewBox','0 0 64 64');icon.setAttribute('aria-hidden','true');icon.classList.add('category-icon');icon.innerHTML=iconPaths[category.id]||iconPaths.projects;
+  if(category.id==='projects'){
   const item=section.querySelector('.card');const title=item?.querySelector('h3')?.textContent.trim()||'Proyek pilihan';
   preview.innerHTML='<div><div class="preview-project-title"></div><div class="preview-project-note">PROYEK DIGITAL · DHIKZZZ</div></div>';preview.querySelector('.preview-project-title').textContent=title;
  }else if(category.id==='websites'){
@@ -2850,14 +2946,19 @@ function makePreview(category,section){
  }else{
   const links=[...section.querySelectorAll('.btns a')].slice(0,2);const group=document.createElement('div');group.className='preview-contact-links';links.forEach(link=>{const item=document.createElement('span');item.textContent=link.textContent.trim();group.append(item)});preview.append(group);
  }
+ preview.prepend(icon);
  return preview;
 }
 function renderExplore(query=''){
- if(!exploreGrid)return;const term=query.trim().toLocaleLowerCase('id');const visible=exploreCategories.filter(category=>{const section=document.querySelector(`[data-page="explore-detail"][data-explore-id="${category.id}"]`);return `${category.title} ${category.description} ${section?.innerText||''}`.toLocaleLowerCase('id').includes(term)});exploreGrid.replaceChildren();
- visible.forEach(category=>{const section=document.querySelector(`[data-page="explore-detail"][data-explore-id="${category.id}"]`);if(!section)return;const button=document.createElement('button');button.className='explore-card';button.type='button';button.dataset.kind=category.kind;button.setAttribute('aria-label',`Buka ${category.title}`);button.append(makePreview(category,section));const info=document.createElement('span');info.className='explore-card-info';const title=document.createElement('span');title.innerHTML='<h3></h3><p></p><span class="explore-open"><span>Lihat isi lengkap</span><span aria-hidden="true">→</span></span>';title.querySelector('h3').textContent=category.title;title.querySelector('p').textContent=category.description;info.append(title);button.append(info);button.addEventListener('click',()=>goExploreDetail(category.id));exploreGrid.append(button)});
+ if(!exploreGrid)return;const term=query.trim().toLocaleLowerCase('id');const visible=exploreCategories.filter(category=>{const section=sectionForCategory(category);return `${category.title} ${category.description} ${section?.innerText||''}`.toLocaleLowerCase('id').includes(term)});exploreGrid.replaceChildren();
+ visible.forEach(category=>{const section=sectionForCategory(category);if(!section)return;const button=document.createElement('button');button.className='explore-card';button.type='button';button.dataset.kind=category.kind;button.setAttribute('aria-label',`Buka ${category.title}`);button.append(makePreview(category,section));const info=document.createElement('span');info.className='explore-card-info';const title=document.createElement('span');title.innerHTML='<h3></h3><p></p><span class="explore-open"><span>Lihat isi lengkap</span><span aria-hidden="true">→</span></span>';title.querySelector('h3').textContent=category.title;title.querySelector('p').textContent=category.description;info.append(title);button.append(info);button.addEventListener('click',()=>category.id==='music'?go('music'):goExploreDetail(category.id));exploreGrid.append(button)});
  if(exploreCount)exploreCount.textContent=`${visible.length} kategori`;if(!visible.length){const empty=document.createElement('p');empty.className='explore-empty';empty.textContent='Tidak ada kategori yang cocok. Coba kata kunci lain.';exploreGrid.append(empty)}
 }
-exploreSearch?.addEventListener('input',()=>renderExplore(exploreSearch.value));renderExplore();
+exploreSearch?.addEventListener('input',()=>renderExplore(exploreSearch.value));
+document.querySelector('.explore-search-trigger')?.addEventListener('click',()=>exploreSearch?.focus());
+document.querySelector('.explore-search-submit')?.addEventListener('click',()=>exploreSearch?.focus());
+document.querySelectorAll('.explore-menu-panel a').forEach(link=>link.addEventListener('click',()=>{const menu=link.closest('details');if(menu)menu.open=false}));
+renderExplore();
 function currentRoute(){const parts=(location.hash||'#home').slice(1).split('/');const root=parts[0];if(root==='explore'&&parts[1]&&exploreCategories.some(category=>category.id===parts[1]))return{page:'explore-detail',id:parts[1]};return{page:['home','explore','music','profile'].includes(root)?root:'home'}}
 function currentPage(){const route=currentRoute();return route.page==='explore-detail'?'explore':route.page}
 function lockProfile(){document.body.classList.remove('unlocked');lock.hidden=false;acc.hidden=true;pin.value='';syncPinDots();err.textContent='';document.getElementById('personal').classList.add('pin-only')}

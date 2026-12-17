@@ -1099,7 +1099,150 @@ body.pv:not(.unlocked) #personal .lockc {
     width:100%;
     text-align:center;
 }
-  </style>
+	  .explore-index {
+    width:min(100%,1040px);
+    max-width:1040px;
+    padding:28px 20px 42px;
+  }
+  .explore-poster {
+    position:relative;
+    display:flex;
+    min-height:clamp(280px,48vw,470px);
+    align-items:flex-end;
+    overflow:hidden;
+    padding:clamp(24px,5vw,58px);
+    border:1px solid rgba(93,190,255,.42);
+    border-radius:28px;
+    isolation:isolate;
+    background:#071e49;
+  }
+  .explore-poster::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:-2;
+    background:linear-gradient(90deg,rgba(2,8,23,.94) 0%,rgba(2,8,23,.64) 48%,rgba(2,8,23,.08) 100%),linear-gradient(0deg,rgba(2,8,23,.68),transparent 65%),url("Music%20Lyrics%20-%20Ingredients/CD.jpg") center 44%/cover;
+  }
+  .explore-poster::after {
+    content:"";
+    position:absolute;
+    inset:14px;
+    z-index:-1;
+    border:1px solid rgba(255,255,255,.28);
+    border-radius:20px;
+    pointer-events:none;
+  }
+  .poster-copy {max-width:590px}
+  .poster-eyebrow,.explore-kicker {
+    margin:0 0 12px;
+    color:#32d4ff;
+    font-size:.72rem;
+    font-weight:750;
+    letter-spacing:.17em;
+    text-transform:uppercase;
+  }
+  .poster-title {
+    margin:0;
+    font-size:clamp(2.6rem,8vw,6.4rem);
+    letter-spacing:-.075em;
+    line-height:.95;
+    text-wrap:balance;
+  }
+  .poster-description {
+    max-width:410px;
+    margin:18px 0 0;
+    color:#d2e6f6;
+    font-size:.96rem;
+  }
+  .explore-search-wrap {
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin:28px 0 34px;
+    padding:12px 18px;
+    border:1px solid rgba(93,190,255,.42);
+    border-radius:16px;
+    background:rgba(7,30,73,.78);
+  }
+  .explore-search-wrap svg {width:20px;height:20px;flex:none;stroke:#32d4ff;fill:none;stroke-width:1.8}
+  .explore-search {
+    width:100%;
+    min-height:32px;
+    border:0;
+    outline:0;
+    background:transparent;
+    color:#f4fbff;
+    font:inherit;
+  }
+  .explore-search::placeholder {color:#a9c7e8}
+  .explore-heading-row {display:flex;align-items:end;justify-content:space-between;gap:16px;margin:0 0 16px}
+  .explore-heading-row h2 {margin:0;font-size:clamp(1.6rem,4vw,2.25rem)}
+  .explore-count {color:#a9c7e8;font-size:.8rem}
+  .explore-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .explore-card {
+    display:flex;
+    min-width:0;
+    flex-direction:column;
+    overflow:hidden;
+    padding:0;
+    border:1px solid rgba(93,190,255,.36);
+    border-radius:20px;
+    color:#f4fbff;
+    background:rgba(7,30,73,.78);
+    text-align:left;
+    cursor:pointer;
+    transition:transform .2s,border-color .2s,background .2s;
+  }
+  .explore-card:hover {transform:translateY(-4px);border-color:#32d4ff;background:rgba(13,57,130,.72)}
+  .explore-card:focus-visible,.explore-search:focus-visible,.explore-back:focus-visible {outline:2px solid #32d4ff;outline-offset:4px}
+  .explore-card-preview {position:relative;display:flex;min-height:150px;align-items:center;overflow:hidden;padding:18px}
+  .explore-card[data-kind="projects"] .explore-card-preview {min-height:190px;background:linear-gradient(135deg,#1976ff,#071e49 65%)}
+  .explore-card[data-kind="websites"] .explore-card-preview {display:grid;align-content:center;gap:8px;background:#04132c}
+  .explore-card[data-kind="presets-am"] .explore-card-preview {min-height:190px;background:linear-gradient(130deg,#071e49,#1976ff 55%,#32d4ff)}
+  .explore-card[data-kind="editing"] .explore-card-preview {min-height:190px;padding:0;background:#020817}
+  .explore-card[data-kind="contact"] .explore-card-preview {min-height:150px;background:#071e49}
+  .preview-project-title {max-width:260px;font-size:clamp(1.5rem,4vw,2.4rem);font-weight:750;letter-spacing:-.06em;line-height:1}
+  .preview-project-note {margin-top:10px;color:#d2e6f6;font-size:.75rem}
+  .preview-site-row {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border:1px solid rgba(93,190,255,.34);border-radius:9px;background:rgba(7,30,73,.74);font-size:.75rem}
+  .preview-site-row span:last-child {color:#32d4ff}
+  .preview-preset {font-size:clamp(1.2rem,3.5vw,2rem);font-weight:750;letter-spacing:-.06em;line-height:1.04}
+  .preview-preset small {display:block;margin-top:14px;font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+  .preview-edit-image {width:100%;height:190px;object-fit:cover;opacity:.8}
+  .preview-edit-label {position:absolute;inset:auto 14px 14px;color:#fff;font-size:.77rem;font-weight:700;text-shadow:0 1px 5px #020817}
+  .preview-contact-links {display:flex;flex-wrap:wrap;gap:8px}
+  .preview-contact-links span {padding:9px 12px;border:1px solid rgba(93,190,255,.46);border-radius:99px;background:rgba(2,8,23,.35);font-size:.8rem}
+  .explore-card-info {display:flex;flex:1;flex-direction:column;padding:17px}
+  .explore-card-info h3 {margin:0 0 7px;font-size:1.05rem}
+  .explore-card-info p {margin:0;color:#a9c7e8;font-size:.82rem;line-height:1.5}
+  .explore-open {display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:15px;color:#32d4ff;font-size:.77rem;font-weight:700}
+  .explore-content {width:min(100%,1040px);max-width:1040px;padding:118px 20px 40px}
+  .explore-detail-heading {display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:20px}
+  .explore-back {display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:8px 13px;border:1px solid rgba(93,190,255,.42);border-radius:12px;color:#f4fbff;background:rgba(7,30,73,.7);font:inherit;font-size:.84rem;cursor:pointer}
+  .explore-content h2 {font-size:clamp(1.8rem,5vw,2.8rem)}
+  .explore-content .grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .explore-content .card {height:100%}
+  .explore-empty {grid-column:1/-1;padding:24px;border:1px dashed rgba(93,190,255,.42);border-radius:16px;color:#a9c7e8;text-align:center}
+  @media(max-width:600px) {
+    .explore-index {padding:20px 16px 32px}
+    .explore-poster {min-height:330px;border-radius:22px}
+    .explore-poster::before {background:linear-gradient(0deg,rgba(2,8,23,.94),rgba(2,8,23,.35) 72%),url("Music%20Lyrics%20-%20Ingredients/CD.jpg") center/cover}
+    .explore-search-wrap {margin:22px 0 28px}
+    .explore-grid {grid-template-columns:1fr;gap:12px}
+    .explore-card {display:grid;grid-template-columns:42% 1fr;min-height:154px}
+    .explore-card-preview,.explore-card[data-kind="projects"] .explore-card-preview,.explore-card[data-kind="presets-am"] .explore-card-preview,.explore-card[data-kind="editing"] .explore-card-preview,.explore-card[data-kind="contact"] .explore-card-preview {min-height:154px}
+    .explore-card[data-kind="websites"] .explore-card-preview {gap:6px;padding:10px}
+    .preview-site-row {padding:6px;font-size:.64rem}
+    .preview-project-title,.preview-preset {font-size:1.25rem}
+    .preview-edit-image {height:100%;min-height:154px}
+    .explore-card-info {justify-content:center;padding:13px}
+    .explore-card-info h3 {font-size:.94rem}
+    .explore-card-info p {font-size:.76rem}
+    .explore-open {margin-top:10px;font-size:.7rem}
+    .explore-content {padding:98px 16px 30px}
+    .explore-content .grid {grid-template-columns:1fr}
+  }
+  @media(prefers-reduced-motion:reduce) {.explore-card {transition:none}.explore-card:hover {transform:none}}
+	  </style>
  </head>
  <body>
   <svg aria-hidden="true" height="0" style="position:absolute" width="0">
@@ -1141,7 +1284,7 @@ body.pv:not(.unlocked) #personal .lockc {
     Website gabut untuk menyimpan data diri sendiri.
    </p>
    <div class="btns">
-    <a class="btn p" href="explore.html">
+    <a class="btn p" data-page="explore" href="#explore">
      Lihat Explore
     </a>
     <a class="btn" href="https://dhikzzzgalaxy.vercel.app/" rel="noopener" target="_blank">
@@ -1149,7 +1292,26 @@ body.pv:not(.unlocked) #personal .lockc {
     </a>
    </div>
   </section>
-  <section class="rv app-page" data-page="explore" id="projects">
+  <section aria-label="Jelajahi konten" class="app-page explore-index is-active" data-page="explore" id="exploreIndex">
+   <div class="explore-poster">
+    <div class="poster-copy">
+     <p class="poster-eyebrow">Dhikzzz · ruang eksplorasi</p>
+     <h1 class="poster-title">Jelajahi yang kamu suka.</h1>
+     <p class="poster-description">Kumpulan proyek, situs, preset, dan karya visual dalam satu tempat. Pilih cerita yang ingin kamu buka.</p>
+    </div>
+   </div>
+   <label class="explore-search-wrap" for="exploreSearch">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+    <input autocomplete="off" class="explore-search" id="exploreSearch" placeholder="Cari proyek, situs, preset…" type="search" aria-label="Cari konten Explore">
+   </label>
+   <div class="explore-heading-row">
+    <h2>Temukan sesuatu</h2>
+    <span class="explore-count" id="exploreCount" aria-live="polite"></span>
+   </div>
+   <div class="explore-grid" id="exploreGrid"></div>
+  </section>
+  <section class="rv app-page explore-content" data-page="explore-detail" data-explore-id="projects" id="projects">
+   <div class="explore-detail-heading"><button class="explore-back" type="button">← Kembali ke Explore</button></div>
    <h2>
     Projects
    </h2>
@@ -1185,7 +1347,8 @@ body.pv:not(.unlocked) #personal .lockc {
     </a>
    </div>
   </section>
-  <section class="rv app-page" data-page="explore" id="websites">
+  <section class="rv app-page explore-content" data-page="explore-detail" data-explore-id="websites" id="websites">
+   <div class="explore-detail-heading"><button class="explore-back" type="button">← Kembali ke Explore</button></div>
    <h2>
     Websites
    </h2>
@@ -1527,7 +1690,8 @@ body.pv:not(.unlocked) #personal .lockc {
     </div>
    </div>
   </section>
-  <section class="rv app-page" data-page="explore" id="presets-am">
+  <section class="rv app-page explore-content" data-page="explore-detail" data-explore-id="presets-am" id="presets-am">
+   <div class="explore-detail-heading"><button class="explore-back" type="button">← Kembali ke Explore</button></div>
    <h2>
     Presets AM
    </h2>
@@ -1662,7 +1826,8 @@ body.pv:not(.unlocked) #personal .lockc {
     </a>
    </div>
   </section>
-  <section class="rv app-page" data-page="explore" id="editing">
+  <section class="rv app-page explore-content" data-page="explore-detail" data-explore-id="editing" id="editing">
+   <div class="explore-detail-heading"><button class="explore-back" type="button">← Kembali ke Explore</button></div>
    <h2>
     Editing
    </h2>
@@ -1756,7 +1921,8 @@ body.pv:not(.unlocked) #personal .lockc {
     </div>
    </div>
   </section>
-  <section class="rv app-page" data-page="explore" id="contact">
+  <section class="rv app-page explore-content" data-page="explore-detail" data-explore-id="contact" id="contact">
+   <div class="explore-detail-heading"><button class="explore-back" type="button">← Kembali ke Explore</button></div>
    <h2>
     Contact
    </h2>
@@ -2505,9 +2671,42 @@ pin.addEventListener('input',async()=>{
   pin.disabled=true;await new Promise(r=>setTimeout(r,Math.min(500*fails,5000)));pin.disabled=false;pin.focus()}
  busy=false});
 function view(){document.body.classList.remove('unlocked')}view();const pages=[...document.querySelectorAll('.app-page')],pageLinks=[...document.querySelectorAll('.mobile-dock a[data-page]')],dock=document.querySelector('.mobile-dock'),indicator=dock?.querySelector('.dock-indicator');let drag=false,pointerId=null,dragTarget=null,suppress=false;
-function currentPage(){const p=(location.hash||'#home').slice(1);return ['home','explore','music','profile'].includes(p)?p:'home'}
+const exploreGrid=document.getElementById('exploreGrid'),exploreSearch=document.getElementById('exploreSearch'),exploreCount=document.getElementById('exploreCount');
+const exploreCategories=[
+ {id:'projects',title:'Projects',description:'Proyek yang sedang dibangun dan karya digital pilihan.',kind:'projects'},
+ {id:'websites',title:'Websites',description:'Kumpulan situs dan alat yang sering digunakan.',kind:'websites'},
+ {id:'presets-am',title:'Presets AM',description:'Preset Alight Motion dan hasil edit pilihan.',kind:'presets-am'},
+ {id:'editing',title:'Editing',description:'Bahan visual dan elemen untuk proses editing.',kind:'editing'},
+ {id:'contact',title:'Contact',description:'Temukan kanal untuk terhubung dan mengenal lebih jauh.',kind:'contact'}
+];
+function makePreview(category,section){
+ const preview=document.createElement('div');preview.className='explore-card-preview';
+ if(category.id==='projects'){
+  const item=section.querySelector('.card');const title=item?.querySelector('h3')?.textContent.trim()||'Proyek pilihan';
+  preview.innerHTML='<div><div class="preview-project-title"></div><div class="preview-project-note">PROYEK DIGITAL · DHIKZZZ</div></div>';preview.querySelector('.preview-project-title').textContent=title;
+ }else if(category.id==='websites'){
+  section.querySelectorAll('.links a').forEach((link,index)=>{if(index>1)return;const row=document.createElement('div');row.className='preview-site-row';const name=document.createElement('span');name.textContent=link.textContent.trim().replace('↗','').trim();const arrow=document.createElement('span');arrow.textContent='↗';row.append(name,arrow);preview.append(row)});
+ }else if(category.id==='presets-am'){
+  const titles=[...section.querySelectorAll('.card h3')].slice(0,2).map(item=>item.textContent.trim());const block=document.createElement('div');block.className='preview-preset';block.textContent=titles[0]||'Preset pilihan';const small=document.createElement('small');small.textContent=titles[1]||'Alight Motion · Dhikzzz';block.append(small);preview.append(block);
+ }else if(category.id==='editing'){
+  const image=section.querySelector('.editing-media img');if(image){const img=document.createElement('img');img.className='preview-edit-image';img.src=image.src;img.alt='Pratinjau bahan editing';preview.append(img)}else{preview.style.background='linear-gradient(135deg,#071e49,#1976ff)'}const label=document.createElement('span');label.className='preview-edit-label';label.textContent=section.querySelector('.editing-card h3')?.textContent.trim()||'Bahan editing';preview.append(label);
+ }else{
+  const links=[...section.querySelectorAll('.btns a')].slice(0,2);const group=document.createElement('div');group.className='preview-contact-links';links.forEach(link=>{const item=document.createElement('span');item.textContent=link.textContent.trim();group.append(item)});preview.append(group);
+ }
+ return preview;
+}
+function renderExplore(query=''){
+ if(!exploreGrid)return;const term=query.trim().toLocaleLowerCase('id');const visible=exploreCategories.filter(category=>{const section=document.querySelector(`[data-page="explore-detail"][data-explore-id="${category.id}"]`);return `${category.title} ${category.description} ${section?.innerText||''}`.toLocaleLowerCase('id').includes(term)});exploreGrid.replaceChildren();
+ visible.forEach(category=>{const section=document.querySelector(`[data-page="explore-detail"][data-explore-id="${category.id}"]`);if(!section)return;const button=document.createElement('button');button.className='explore-card';button.type='button';button.dataset.kind=category.kind;button.setAttribute('aria-label',`Buka ${category.title}`);button.append(makePreview(category,section));const info=document.createElement('span');info.className='explore-card-info';const title=document.createElement('span');title.innerHTML='<h3></h3><p></p><span class="explore-open"><span>Lihat isi lengkap</span><span aria-hidden="true">→</span></span>';title.querySelector('h3').textContent=category.title;title.querySelector('p').textContent=category.description;info.append(title);button.append(info);button.addEventListener('click',()=>goExploreDetail(category.id));exploreGrid.append(button)});
+ if(exploreCount)exploreCount.textContent=`${visible.length} kategori`;if(!visible.length){const empty=document.createElement('p');empty.className='explore-empty';empty.textContent='Tidak ada kategori yang cocok. Coba kata kunci lain.';exploreGrid.append(empty)}
+}
+exploreSearch?.addEventListener('input',()=>renderExplore(exploreSearch.value));renderExplore();
+function currentRoute(){const parts=(location.hash||'#home').slice(1).split('/');const root=parts[0];if(root==='explore'&&parts[1]&&exploreCategories.some(category=>category.id===parts[1]))return{page:'explore-detail',id:parts[1]};return{page:['home','explore','music','profile'].includes(root)?root:'home'}}
+function currentPage(){const route=currentRoute();return route.page==='explore-detail'?'explore':route.page}
 function lockProfile(){document.body.classList.remove('unlocked');lock.hidden=false;acc.hidden=true;pin.value='';syncPinDots();err.textContent='';document.getElementById('personal').classList.add('pin-only')}
-function setPage(page){if(page==='profile')lockProfile();else lockProfile();pages.forEach(x=>x.classList.toggle('is-active',x.dataset.page===page));document.body.classList.toggle('pv',page==='profile');if(page==='profile'){scrollTo(0,0);requestAnimationFrame(()=>document.getElementById('pin')?.focus({preventScroll:true}))}else scrollTo(0,0);const link=pageLinks.find(x=>x.dataset.page===page);place(link,true)}
+function setPage(){const route=currentRoute();lockProfile();pages.forEach(x=>{const active=route.page==='explore-detail'?x.dataset.page==='explore-detail'&&x.dataset.exploreId===route.id:x.dataset.page===route.page;x.classList.toggle('is-active',active)});document.body.classList.toggle('pv',route.page==='profile');if(route.page==='profile'){scrollTo(0,0);requestAnimationFrame(()=>document.getElementById('pin')?.focus({preventScroll:true}))}else scrollTo(0,0);const link=pageLinks.find(x=>x.dataset.page===currentPage());place(link,true)}
+function goExploreDetail(id){const next=`#explore/${id}`;if(location.hash===next)setPage();else location.hash=next}
+document.querySelectorAll('.explore-back').forEach(button=>button.addEventListener('click',()=>go('explore')));
 function place(link,instant=false){if(!dock||!indicator||!link)return;const r=link.getBoundingClientRect(),b=dock.getBoundingClientRect();indicator.style.width=r.width+'px';indicator.style.height=r.height+'px';if(instant)indicator.style.transition='none';indicator.style.transform=`translate(${r.left-b.left}px,${(b.height-r.height)/2}px) scale(${drag?1.12:1})`;if(instant)requestAnimationFrame(()=>indicator.style.removeProperty('transition'))}
 function point(x){if(!dock||!indicator)return;const b=dock.getBoundingClientRect(),w=indicator.getBoundingClientRect().width||76;const left=Math.max(0,Math.min(b.width-w,x-b.left-w/2));indicator.style.transform=`translate(${left}px,${(b.height-indicator.offsetHeight)/2}px) scale(${drag?1.12:1})`}
 function hit(x,y){return document.elementFromPoint(x,y)?.closest?.('.mobile-dock a[data-page]')||null}
@@ -2515,7 +2714,7 @@ function go(page){if(location.hash!==`#${page}`)location.hash=page;else setPage(
 dock?.addEventListener('pointerdown',e=>{dragTarget=e.target.closest?.('a[data-page]')||pageLinks.find(x=>x.dataset.page===currentPage());if(!dragTarget)return;drag=true;pointerId=e.pointerId;dock.classList.add('dragging');point(e.clientX);try{dock.setPointerCapture(e.pointerId)}catch(_){}if(e.cancelable)e.preventDefault()});
 dock?.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==pointerId)return;if(e.cancelable)e.preventDefault();const h=hit(e.clientX,e.clientY);if(h)dragTarget=h;point(e.clientX)},{passive:false});
 function finish(e){if(!drag||e.pointerId!==pointerId)return;drag=false;dock.classList.remove('dragging');suppress=true;const target=dragTarget?.dataset.page||currentPage();const link=pageLinks.find(x=>x.dataset.page===target);if(link)place(link);go(target);setTimeout(()=>suppress=false,350);pointerId=null;dragTarget=null}
-dock?.addEventListener('pointerup',finish);dock?.addEventListener('pointercancel',finish);dock?.addEventListener('click',e=>{const link=e.target.closest?.('a[data-page]');if(link){e.preventDefault();if(!suppress)go(link.dataset.page)}},true);addEventListener('hashchange',()=>setPage(currentPage()));addEventListener('resize',()=>place(pageLinks.find(x=>x.dataset.page===currentPage()),true));setPage(currentPage());
+dock?.addEventListener('pointerup',finish);dock?.addEventListener('pointercancel',finish);dock?.addEventListener('click',e=>{const link=e.target.closest?.('a[data-page]');if(link){e.preventDefault();if(!suppress)go(link.dataset.page)}},true);addEventListener('hashchange',setPage);addEventListener('resize',()=>place(pageLinks.find(x=>x.dataset.page===currentPage()),true));setPage();
   </script>
  </body>
 </html>

@@ -378,6 +378,38 @@ h2::after {
     font-size:.8rem;
     text-decoration:none;
 }
+.editing-media img {cursor:zoom-in}
+.photo-lightbox {
+    width:min(94vw,1000px);
+    max-width:none;
+    max-height:92dvh;
+    padding:12px;
+    overflow:visible;
+    border:1px solid var(--line);
+    border-radius:20px;
+    color:var(--text);
+    background:rgba(2,8,23,.97);
+    box-shadow:0 24px 100px rgba(0,0,0,.72),0 0 36px var(--glow);
+}
+.photo-lightbox::backdrop {background:rgba(0,4,16,.86);backdrop-filter:blur(8px)}
+.photo-lightbox-bar {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 2px 12px}
+.photo-lightbox-title {margin:0;font-size:.95rem;font-weight:650}
+.photo-lightbox-actions {display:flex;gap:8px}
+.photo-lightbox button {
+    min-width:40px;
+    min-height:40px;
+    border:1px solid var(--line);
+    border-radius:12px;
+    color:var(--text);
+    background:var(--panel);
+    font:inherit;
+    cursor:pointer;
+}
+.photo-lightbox button:hover {background:var(--panel-2)}
+.photo-lightbox button:focus-visible {outline:2px solid var(--cyan);outline-offset:3px}
+.photo-lightbox-image-wrap {display:grid;place-items:center;min-height:160px;max-height:calc(92dvh - 92px);overflow:hidden;border-radius:12px;background:#020817}
+.photo-lightbox-image {display:block;max-width:100%;max-height:calc(92dvh - 100px);object-fit:contain}
+@media (max-width:600px) {.photo-lightbox {width:calc(100vw - 24px);padding:10px;border-radius:16px}.photo-lightbox-image-wrap {max-height:calc(92dvh - 84px)}.photo-lightbox-image {max-height:calc(92dvh - 92px)}}
 .music-player {
     display:grid;
     gap:12px;
@@ -2267,6 +2299,17 @@ body.pv:not(.unlocked) #personal .lockc {
     </div>
    </div>
   </section>
+  <dialog class="photo-lightbox" aria-labelledby="photo-lightbox-title" aria-modal="true">
+   <div class="photo-lightbox-bar">
+    <h2 class="photo-lightbox-title" id="photo-lightbox-title">Pratinjau foto</h2>
+    <div class="photo-lightbox-actions">
+     <button class="photo-lightbox-prev" type="button" aria-label="Foto sebelumnya">←</button>
+     <button class="photo-lightbox-next" type="button" aria-label="Foto berikutnya">→</button>
+     <button class="photo-lightbox-close" type="button" aria-label="Tutup pratinjau">×</button>
+    </div>
+   </div>
+   <div class="photo-lightbox-image-wrap"><img class="photo-lightbox-image" alt="" /></div>
+  </dialog>
   <section class="rv app-page explore-content" data-page="explore-detail" data-explore-id="contact" id="contact">
    <div class="explore-detail-heading"><button class="explore-back" type="button">← Kembali ke Explore</button></div>
    <h2>
@@ -3069,6 +3112,28 @@ function lockProfile(){document.body.classList.remove('unlocked');lock.hidden=fa
 function setPage(){const route=currentRoute();lockProfile();pages.forEach(x=>{const active=route.page==='explore-detail'?x.dataset.page==='explore-detail'&&x.dataset.exploreId===route.id:x.dataset.page===route.page;x.classList.toggle('is-active',active)});if(route.page==='explore'&&focusExploreAfterNavigation){focusExploreAfterNavigation=false;requestAnimationFrame(()=>exploreSearch?.focus())}document.body.classList.toggle('pv',route.page==='profile');if(route.page==='profile'){scrollTo(0,0);requestAnimationFrame(()=>document.getElementById('pin')?.focus({preventScroll:true}))}else scrollTo(0,0);const link=pageLinks.find(x=>x.dataset.page===currentPage());place(link,true)}
 function goExploreDetail(id){const next=`#explore/${id}`;if(location.hash===next)setPage();else location.hash=next}
 document.querySelectorAll('.explore-back').forEach(button=>button.addEventListener('click',()=>go('explore')));
+const photoLightbox=document.querySelector('.photo-lightbox');
+const lightboxImage=photoLightbox?.querySelector('.photo-lightbox-image');
+const lightboxTitle=photoLightbox?.querySelector('.photo-lightbox-title');
+const galleryImages=[...document.querySelectorAll('#editing .editing-media img')];
+let activePhotoIndex=0;
+function showPhoto(index){
+ if(!galleryImages.length||!lightboxImage)return;
+ activePhotoIndex=(index+galleryImages.length)%galleryImages.length;
+ const source=galleryImages[activePhotoIndex];
+ lightboxImage.src=source.currentSrc||source.src;
+ lightboxImage.alt=source.alt||source.closest('.editing-card')?.querySelector('h3')?.textContent.trim()||'Foto editing';
+ if(lightboxTitle)lightboxTitle.textContent=source.closest('.editing-card')?.querySelector('h3')?.textContent.trim()||'Pratinjau foto';
+ const multiple=galleryImages.length>1;
+ photoLightbox?.querySelector('.photo-lightbox-prev')?.toggleAttribute('hidden',!multiple);
+ photoLightbox?.querySelector('.photo-lightbox-next')?.toggleAttribute('hidden',!multiple);
+}
+galleryImages.forEach((image,index)=>image.addEventListener('click',()=>{showPhoto(index);photoLightbox?.showModal()}));
+photoLightbox?.querySelector('.photo-lightbox-close')?.addEventListener('click',()=>photoLightbox.close());
+photoLightbox?.querySelector('.photo-lightbox-prev')?.addEventListener('click',()=>showPhoto(activePhotoIndex-1));
+photoLightbox?.querySelector('.photo-lightbox-next')?.addEventListener('click',()=>showPhoto(activePhotoIndex+1));
+photoLightbox?.addEventListener('click',event=>{if(event.target===photoLightbox)photoLightbox.close()});
+photoLightbox?.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'){event.preventDefault();showPhoto(activePhotoIndex-1)}if(event.key==='ArrowRight'){event.preventDefault();showPhoto(activePhotoIndex+1)}});
 function place(link,instant=false){if(!dock||!indicator||!link)return;pageLinks.forEach(item=>item===link?item.setAttribute('aria-current','page'):item.removeAttribute('aria-current'));const r=link.getBoundingClientRect(),b=dock.getBoundingClientRect();indicator.style.width=r.width+'px';indicator.style.height=r.height+'px';if(instant)indicator.style.transition='none';indicator.style.transform=`translate(${r.left-b.left}px,${(b.height-r.height)/2}px) scale(${drag?1.12:1})`;if(instant)requestAnimationFrame(()=>indicator.style.removeProperty('transition'))}
 function point(x){if(!dock||!indicator)return;const b=dock.getBoundingClientRect(),w=indicator.getBoundingClientRect().width||76;const left=Math.max(0,Math.min(b.width-w,x-b.left-w/2));indicator.style.transform=`translate(${left}px,${(b.height-indicator.offsetHeight)/2}px) scale(${drag?1.12:1})`}
 function hit(x,y){return document.elementFromPoint(x,y)?.closest?.('.mobile-dock a[data-page]')||null}

@@ -1,509 +1,2145 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<title>Dhikzzz</title>
-<meta name="claude:search" content="Website Pribadi Dhikzzz">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<style>
-:root{
-  --bg:#05050a;--surface:rgba(10,25,48,.68);--border:rgba(100,170,255,.24);
-  --text:#f1f7ff;--muted:#a9bfd8;--a:#2563eb;--b:#38bdf8;--c:#38bdf8;
-  color-scheme:dark;box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="Website pribadi Dhikzzz." name="description"/>
+  <title>
+   Dhikzzz — Personal Space
+  </title>
+  <style>
+   :root {
+    color-scheme:dark;
+    --bg:#020817;
+    --panel:rgba(7,30,73,.72);
+    --panel-2:rgba(13,57,130,.54);
+    --line:rgba(93,190,255,.42);
+    --text:#f4fbff;
+    --muted:#a9c7e8;
+    --blue:#1976ff;
+    --cyan:#32d4ff;
+    --glow:rgba(25,130,255,.32);
 }
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#05050a;--text:#f1f7ff}}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;overflow-x:hidden}
-#stars{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-#stars i{position:absolute;left:0;width:100%;top:calc(var(--t) * -1);height:calc(100% + var(--t));will-change:transform}
-@keyframes fall{to{transform:translate3d(0,var(--t),0)}}
-@keyframes tw{from{opacity:.45}to{opacity:1}}
-#stars .s1{--t:250px;background-image:radial-gradient(1.1px 1.1px at 30px 40px,#fff 60%,transparent),radial-gradient(1.1px 1.1px at 120px 190px,#fff 60%,transparent),radial-gradient(1.1px 1.1px at 200px 90px,#fff 60%,transparent),radial-gradient(1.1px 1.1px at 70px 140px,#fff 60%,transparent),radial-gradient(1.1px 1.1px at 220px 220px,#fff 60%,transparent),radial-gradient(1.1px 1.1px at 160px 20px,#fff 60%,transparent);background-size:250px 250px;animation:fall 40s linear infinite}
-#stars .s2{--t:400px;background-image:radial-gradient(1.6px 1.6px at 60px 80px,#d7dcff 60%,transparent),radial-gradient(1.6px 1.6px at 300px 50px,#d7dcff 60%,transparent),radial-gradient(1.6px 1.6px at 180px 260px,#d7dcff 60%,transparent),radial-gradient(1.6px 1.6px at 350px 330px,#d7dcff 60%,transparent),radial-gradient(1.6px 1.6px at 110px 370px,#d7dcff 60%,transparent),radial-gradient(1.6px 1.6px at 250px 160px,#d7dcff 60%,transparent),radial-gradient(1.6px 1.6px at 20px 230px,#d7dcff 60%,transparent);background-size:400px 400px;animation:fall 60s linear infinite}
-#stars .s3{--t:600px;background-image:radial-gradient(2.1px 2.1px at 100px 120px,#93c5fd 60%,transparent),radial-gradient(2.1px 2.1px at 420px 60px,#93c5fd 60%,transparent),radial-gradient(2.1px 2.1px at 300px 400px,#93c5fd 60%,transparent),radial-gradient(2.1px 2.1px at 520px 300px,#93c5fd 60%,transparent),radial-gradient(2.1px 2.1px at 50px 500px,#93c5fd 60%,transparent),radial-gradient(2.1px 2.1px at 250px 250px,#93c5fd 60%,transparent);background-size:600px 600px;animation:fall 90s linear infinite,tw 4s ease-in-out infinite alternate}
-.blobs{position:fixed;inset:0;z-index:-2;overflow:hidden;background:radial-gradient(ellipse at 20% 10%,#071a35 0,transparent 55%),radial-gradient(ellipse at 85% 80%,#0b2540 0,transparent 50%)}
-.blobs i{position:absolute;border-radius:50%;opacity:.55;will-change:transform;animation:drift 22s ease-in-out infinite alternate}
-.blobs i:nth-child(1){width:46vmax;height:46vmax;background:radial-gradient(circle,rgba(37,99,235,.88),transparent 68%);top:-12%;left:-10%}
-.blobs i:nth-child(2){width:38vmax;height:38vmax;background:radial-gradient(circle,rgba(14,165,233,.9),transparent 68%);bottom:-10%;right:-8%;animation-delay:-6s}
-.blobs i:nth-child(3){width:30vmax;height:30vmax;background:radial-gradient(circle,rgba(14,165,233,.9),transparent 68%);top:40%;left:45%;opacity:.35;animation-delay:-11s}
-@keyframes drift{to{transform:translate3d(8vw,6vh,0)}}
-nav{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:12px;right:12px;max-width:940px;margin:0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:10px 22px;border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.04)),rgba(18,16,40,.82);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 1px rgba(255,255,255,.5),inset 0 -1px 1px rgba(255,255,255,.08),0 8px 32px rgba(0,0,0,.4)}
-nav b{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent;font-size:1.1rem}
-.burger{position:relative;width:40px;height:40px;background:none;border:0;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
-.burger .ic{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;transition:opacity .22s ease}
-.burger .ic i{display:block;width:22px;height:2px;border-radius:2px;background:var(--text)}
-.burger .ic-x{opacity:0}
-.burger .ic-x i{position:absolute;top:19px;left:9px}
-.burger .ic-x i:nth-child(1){transform:rotate(45deg)}
-.burger .ic-x i:nth-child(2){transform:rotate(-45deg)}
-.burger.open .ic-menu{opacity:0}
-.burger.open .ic-x{opacity:1}
-.menu{position:absolute;top:calc(100% + 10px);right:0;min-width:210px;display:flex;flex-direction:column;padding:8px;border-radius:24px;background:linear-gradient(135deg,rgba(12,42,78,.94),rgba(5,18,38,.96));border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 1px rgba(255,255,255,.45),0 16px 40px rgba(0,0,0,.5);opacity:0;visibility:hidden;transform:translateY(-8px) scale(.97);transform-origin:top right;transition:opacity .18s ease,transform .18s cubic-bezier(.2,.8,.2,1),visibility .18s}
-.menu.open{opacity:1;visibility:visible;transform:none}
-.menu a{color:var(--text);text-decoration:none;padding:12px 16px;border-radius:16px;font-size:.98rem}
-.menu a:hover,.menu a:active{background:rgba(255,255,255,.12)}
-section{max-width:980px;margin:0 auto;padding:90px 20px 20px}
-.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-top:110px}
-.logo{width:156px;height:156px;border-radius:50%;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.55),rgba(255,255,255,.08) 45%,rgba(37,99,235,.28));border:1px solid rgba(255,255,255,.4);display:grid;place-items:center;font-size:3rem;box-shadow:inset 0 2px 4px rgba(255,255,255,.7),inset 0 -8px 20px rgba(56,189,248,.3),0 0 60px rgba(37,99,235,.42);will-change:transform;animation:float 5s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-12px)}}
-h1{font-size:clamp(2.4rem,9vw,4.5rem);margin:20px 0 4px;letter-spacing:-1px;background:linear-gradient(90deg,#fff,var(--a) 50%,var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
-.role{color:var(--b);font-weight:600;min-height:1.6em;contain:content}
-.hero p{max-width:520px;color:var(--muted)}
-.btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:14px}
-.btn{padding:12px 26px;border-radius:999px;text-decoration:none;font-weight:600;border:1px solid rgba(255,255,255,.25);color:var(--text);background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.04));box-shadow:inset 0 1px 1px rgba(255,255,255,.55),0 6px 20px rgba(0,0,0,.3);transition:transform .16s ease}
-.btn.p{background:linear-gradient(135deg,rgba(29,78,216,.78),rgba(56,189,248,.6));border-color:rgba(255,255,255,.35);color:#fff;box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 0 28px rgba(37,99,235,.42)}
-.btn:hover{transform:translateY(-3px)}
-h2{font-size:1.8rem;margin:0 0 24px}
-h2::after{content:"";display:block;width:56px;height:3px;margin-top:8px;border-radius:3px;background:linear-gradient(90deg,var(--a),var(--b))}
-.card{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 60%,rgba(255,255,255,.08)),rgba(8,24,48,.68);border:1px solid rgba(255,255,255,.2);border-radius:28px;padding:24px;box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -1px 2px rgba(255,255,255,.1),inset 0 0 30px rgba(255,255,255,.04),0 12px 40px rgba(0,0,0,.35);transition:transform .18s cubic-bezier(.2,.8,.2,1)}
-.card::before{content:"";position:absolute;top:-60%;left:-30%;width:70%;height:160%;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.16) 50%,transparent 70%);transform:translateX(-120%) rotate(8deg);transition:transform .55s ease;pointer-events:none}
-.card:hover::before{transform:translateX(260%) rotate(8deg)}
-.card:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.4);box-shadow:inset 0 1px 1px rgba(255,255,255,.7),inset 0 0 40px rgba(255,255,255,.07),0 18px 50px rgba(37,99,235,.28)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px;text-align:center}
-.stats b{display:block;font-size:1.7rem;color:var(--b)}
-.stats span{color:var(--muted);font-size:.85rem}
-.bar{height:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 2px 4px rgba(0,0,0,.35);border-radius:8px;margin:6px 0 14px;overflow:hidden}
-.bar i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left;border-radius:8px;background:linear-gradient(90deg,var(--a),var(--b));transition:transform .75s ease}
-.skill{display:flex;justify-content:space-between;font-size:.9rem}
-.tag{display:inline-block;font-size:.75rem;padding:3px 12px;margin:8px 6px 0 0;border-radius:99px;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 1px rgba(255,255,255,.4);color:#bfdbfe}
-.card h3{margin:0 0 6px}
-.card p{color:var(--muted);margin:0;font-size:.92rem}
-.ico{font-size:2rem;margin-bottom:8px}
-footer{text-align:center;color:var(--muted);padding:50px 20px 40px;font-size:.85rem}
-.rv{opacity:0;transform:translateY(24px);transition:opacity .42s ease,transform .42s cubic-bezier(.2,.7,.2,1)}
-.rv.on{opacity:1;transform:none}
-.links{display:flex;flex-direction:column;gap:6px;margin-top:12px}
-.links a{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 14px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:var(--text);text-decoration:none;font-size:.9rem;overflow-wrap:anywhere;transition:background .16s ease,transform .16s ease}
-.links a span{color:var(--b);flex:none}
-.links a:hover,.links a:active{background:rgba(255,255,255,.14);transform:translateX(3px)}
-.gi{position:relative;width:54px;height:54px;border-radius:19px;display:grid;place-items:center;margin-bottom:10px;background:linear-gradient(135deg,rgba(255,255,255,.3),rgba(255,255,255,.05) 55%,rgba(37,99,235,.24));border:1px solid rgba(255,255,255,.38);box-shadow:inset 0 1px 1px rgba(255,255,255,.8),inset 0 -7px 14px rgba(56,189,248,.25),0 8px 22px rgba(0,0,0,.35)}
-.gi::after{content:"";position:absolute;top:4px;left:7px;width:58%;height:34%;border-radius:50%;background:linear-gradient(rgba(255,255,255,.6),transparent);opacity:.55;pointer-events:none}
-.gi svg{position:relative;z-index:1;width:26px;height:26px;fill:none;stroke:url(#ig);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.pers{max-width:980px;margin:0 auto;padding:110px 20px 20px;min-height:100vh}
-.pers h3{margin:0 0 8px;font-size:1.3rem;background:linear-gradient(90deg,#fff,var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
-.row{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.1)}
-.row:last-child{border:0}
-.row span{width:56px;flex:none;color:var(--muted);font-size:.85rem}
-.row b{flex:1;font-weight:600;font-size:.95rem;overflow-wrap:anywhere}
-.mini{flex:none;padding:6px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.25);background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.04));color:var(--text);font-size:.8rem;cursor:pointer;box-shadow:inset 0 1px 1px rgba(255,255,255,.5)}
-.mini:active{transform:scale(.95)}
-body.pv section:not(#personal){display:none}
-body:not(.pv) #personal{display:none}
-.lockc{text-align:center}
-.lockc h3{display:block}
-.lock-icon{width:58px;height:58px;margin:0 auto 14px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,.06)),rgba(37,99,235,.14);border:1px solid rgba(255,255,255,.32);box-shadow:inset 0 1px 2px rgba(255,255,255,.55),inset 0 -8px 18px rgba(56,189,248,.12),0 10px 28px rgba(0,0,0,.25);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:#dbeafe}
-.lock-icon svg{width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.pinpad{width:min(280px,100%);margin:22px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
-.pin-key{min-height:58px;border-radius:19px;border:1px solid rgba(255,255,255,.24);background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.055) 58%,rgba(37,99,235,.12));color:var(--text);font:600 1.25rem system-ui,sans-serif;box-shadow:inset 0 1px 1px rgba(255,255,255,.48),inset 0 -1px 1px rgba(255,255,255,.07),0 7px 18px rgba(0,0,0,.2);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);cursor:pointer;transition:transform .15s,background .15s,border-color .15s;-webkit-tap-highlight-color:transparent}
-.pin-key:active{transform:scale(.94);background:linear-gradient(145deg,rgba(56,189,248,.3),rgba(37,99,235,.2));border-color:rgba(255,255,255,.48)}
-.pin-key.action{font-size:1rem;color:#bfdbfe}
-.pin-key.empty{visibility:hidden;pointer-events:none}
-.pinin{width:100%;max-width:260px;display:block;margin:14px auto 6px;padding:14px;text-align:center;font-size:1.6rem;letter-spacing:.45em;border-radius:18px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.07);color:var(--text);outline:none;box-shadow:inset 0 2px 6px rgba(0,0,0,.35)}
-.pinin:focus{border-color:var(--b)}
-.pinin{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;padding:0!important;margin:0!important}
-.pin-dots{display:flex;justify-content:center;gap:13px;margin:16px auto 8px}
-.pin-dot{width:13px;height:13px;border-radius:50%;border:1.5px solid rgba(255,255,255,.78);background:transparent;box-shadow:0 0 8px rgba(125,211,252,.08);transition:background .18s,border-color .18s,box-shadow .18s}
-.pin-dot.filled{background:#fff;border-color:#fff;box-shadow:0 0 12px rgba(255,255,255,.7)}
-.pinpad{display:grid;grid-template-columns:repeat(3, minmax(66px,78px));gap:11px;margin:20px auto 0;justify-content:center}
-.pin-key{height:57px;border-radius:19px;border:1px solid rgba(255,255,255,.24);background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.045));color:#f1f7ff;font:600 1.2rem system-ui;box-shadow:inset 0 1px 1px rgba(255,255,255,.35),0 7px 18px rgba(0,0,0,.22);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);cursor:pointer;transition:background .18s,transform .18s}
-.pin-key:active{background:rgba(255,255,255,.3);transform:scale(.96)}
-.pin-key.action{font-size:1rem;color:#bae6fd}
-.pin-key.clear{font-size:1rem;color:#7dd3fc}
-.pin-key.empty{visibility:hidden;pointer-events:none}
-
-.err{color:#7dd3fc;min-height:1.4em;font-size:.88rem}
-.shake{animation:shk .35s}
-@keyframes shk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media(hover:none){.card:hover::before{display:none}.card:hover{transform:none}}
-/* PIN-only screen; after successful verification, restore the normal Personal layout */
-body.pv:not(.unlocked) nav,body.pv:not(.unlocked) footer{display:none!important}
-body.pv #personal.pin-only{min-height:100svh;height:100svh;max-width:none;margin:0;padding:0 20px;display:flex;align-items:center;justify-content:center}
-body.pv #personal.pin-only .lockc{width:100%;display:flex;flex-direction:column;align-items:center}
-body.pv #personal.pin-only .pinin{margin:0}
-body.pv #personal.pin-only .pinpad{margin-top:20px}
-body.pv #personal.pin-only .err{margin-top:10px}
-body.pv #personal.pin-only #acc{width:100%;max-width:520px}
-body.pv #personal.pin-only #acc h3{display:none}
-.account-title{display:none}
-body.pv.unlocked #personal{padding-top:110px;min-height:100vh;height:auto;max-width:980px;margin:0 auto;display:block}
-body.pv.unlocked .account-title{display:block}
-body.pv.unlocked nav,body.pv.unlocked footer{display:flex}
-body.pv.unlocked footer{display:block}
-
-/* Personal Account: rapatkan susunan Email, Nama, dan Sandi */
-#acc{padding:18px 20px!important}
-#acc h3{margin:0 0 8px!important;font-size:1.15rem!important}
-#acc .row{gap:8px;padding:7px 0!important;min-height:0}
-#acc .row span{width:52px;font-size:.8rem}
-#acc .row b{font-size:.88rem;line-height:1.35}
-#acc .mini{padding:5px 10px;font-size:.72rem}
-/* Keep the original website scale; compact only the content cards below section titles */
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{position:relative;isolation:isolate;background-color:#030912;background-image:radial-gradient(ellipse at 18% 8%,rgba(5,25,58,.62) 0%,transparent 48%),radial-gradient(ellipse at 82% 68%,rgba(8,48,70,.42) 0%,transparent 48%),linear-gradient(180deg,#030912 0%,#061326 52%,#080d19 100%);background-repeat:no-repeat;background-size:100% 100%;background-attachment:scroll}
-.blobs{position:absolute;top:0;left:0;right:0;bottom:0;min-height:100vh;height:100%;z-index:-1;background:radial-gradient(ellipse at 18% 8%,rgba(5,25,58,.62) 0%,transparent 48%),radial-gradient(ellipse at 82% 68%,rgba(8,48,70,.42) 0%,transparent 48%),linear-gradient(180deg,#030912 0%,#061326 52%,#080d19 100%)}
-#stars{z-index:0;opacity:.55}
-nav,section,footer{position:relative;z-index:1}
-/* Logo hanya sebagai dekorasi: cegah long-press membuka gambar asli / menu gambar */
-.logo,.logo img{ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none;user-drag:none }
-.logo img{width:100%;height:100%;object-fit:cover;border-radius:50%;pointer-events:none;touch-action:pan-y}
-
-/* Smaller panels only: headings, hero, navigation and overall page dimensions stay original */
-section:not(.hero) > .card,
-section:not(.hero) > .grid > .card,
-section:not(.hero) > .grid > a.card{padding:18px;border-radius:22px}
-section:not(.hero) > .card h3,
-section:not(.hero) > .grid .card h3{font-size:1rem;margin-bottom:5px}
-section:not(.hero) > .card p,
-section:not(.hero) > .grid .card p{font-size:.86rem;line-height:1.5}
-section:not(.hero) > .grid{gap:14px}
-section:not(.hero) .stats{gap:9px;margin-top:15px}
-section:not(.hero) .stats b{font-size:1.35rem}
-section:not(.hero) .stats span{font-size:.78rem}
-section:not(.hero) .links{gap:5px;margin-top:9px}
-section:not(.hero) .links a{padding:8px 11px;font-size:.82rem;border-radius:12px}
-section:not(.hero) .tag{font-size:.7rem;padding:3px 10px}
-/* Restore the original glass sidebar behavior and sizing */
-.burger{width:40px;height:40px}
-.menu{min-width:210px;padding:8px;border-radius:24px;transition:opacity .18s ease,transform .18s cubic-bezier(.2,.8,.2,1),visibility .18s}
-.menu a{padding:12px 16px;border-radius:16px;font-size:.98rem;transition:background .2s ease}
-.menu a:hover,.menu a:active{background:rgba(255,255,255,.12);color:var(--text)}
-.menu{position:absolute;overflow:hidden}
-.menu-indicator{position:absolute;left:8px;top:8px;width:calc(100% - 16px);height:44px;border-radius:16px;background:linear-gradient(135deg,rgba(56,189,248,.30),rgba(37,99,235,.24));border:1px solid rgba(220,225,255,.26);box-shadow:inset 0 1px 1px rgba(255,255,255,.28),0 5px 18px rgba(40,100,190,.12);opacity:0;pointer-events:none;z-index:0;transform:translateY(0);transition:transform .14s cubic-bezier(.2,.8,.2,1),opacity .12s}
-.menu.dragging .menu-indicator{opacity:1;transition:transform .08s linear,opacity .12s}
-.menu a{z-index:1;position:relative;touch-action:pan-y}
-.menu a.drag-target{background:transparent;box-shadow:none}
-/* Responsive width correction: keep the original full-page layout inside the viewport */
-html,body{width:100%;max-width:100%;overflow-x:clip}
-body{min-width:0}
-nav{position:fixed;left:12px;right:12px;width:auto;max-width:940px;z-index:100}
-section,footer{width:100%;max-width:980px;min-width:0}
-section{padding-left:20px;padding-right:20px}
-section *{min-width:0}
-.grid{grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))}
-.card,.links a,.row,.row b{max-width:100%;overflow-wrap:anywhere}
-.menu{z-index:120;pointer-events:none;overscroll-behavior:contain}
-.menu.open{pointer-events:auto}
-.menu a{display:block;width:100%;position:relative;z-index:1;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
-.menu,.menu *{touch-action:none}
-.menu.dragging{cursor:grabbing;overscroll-behavior:contain}
-.menu.dragging a{cursor:grabbing}
-@media(max-width:600px){
-  section{padding-left:16px;padding-right:16px}
-  .grid{grid-template-columns:minmax(0,1fr)}
-  .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
-  nav{left:10px;right:10px;padding-left:16px;padding-right:14px}
-  .menu{right:0;max-width:min(260px,calc(100vw - 32px))}
+* {
+    box-sizing:border-box;
 }
-/* Scroll reveal begins before a section title reaches the center of the screen */
-.rv{opacity:0;transform:translate3d(0,14px,0);transition:opacity .48s ease,transform .48s cubic-bezier(.2,.7,.2,1);will-change:opacity,transform}
-.rv.on{opacity:1;transform:translateY(0)}
-@media(max-width:480px){
-  section:not(.hero) > .card,section:not(.hero) > .grid > .card,section:not(.hero) > .grid > a.card{padding:16px;border-radius:19px}
-  section:not(.hero) > .grid{gap:11px}
+html {
+    scroll-behavior:smooth;
+    scroll-padding-top:24px;
+    background:var(--bg);
 }
-@media(prefers-reduced-motion:reduce){.rv,.menu,.menu a{transition-duration:.01ms!important}}
-
-/* Compact rectangular content cards; the overall page and section headings stay unchanged */
-section:not(.hero) > .card,
-section:not(.hero) > .grid > .card,
-section:not(.hero) > .grid > a.card{
-  padding:13px 15px;
-  border-radius:16px;
-  min-width:0;
+body {
+    min-height:100vh;
+    margin:0;
+    overflow-x:hidden;
+    background:radial-gradient(ellipse at 50% -12%,rgba(25,93,255,.26),transparent 42%),radial-gradient(ellipse at 0 48%,rgba(0,122,255,.15),transparent 42%),radial-gradient(ellipse at 100% 78%,rgba(0,214,255,.12),transparent 38%),linear-gradient(180deg,#020817 0%,#03132d 46%,#020713 100%);
+    color:var(--text);
+    font:400 16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    padding-bottom:136px;
 }
-section:not(.hero) > .grid{
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-  align-items:stretch;
+body::before {
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-3;
+    pointer-events:none;
+    opacity:.32;
+    background-image:radial-gradient(circle at 14% 18%,rgba(78,170,255,.4) 0 1px,transparent 1.8px),radial-gradient(circle at 82% 22%,rgba(99,200,255,.48) 0 1px,transparent 1.8px),radial-gradient(circle at 48% 68%,rgba(68,130,255,.36) 0 1px,transparent 1.7px),radial-gradient(circle at 24% 86%,rgba(99,200,255,.34) 0 1px,transparent 1.6px);
+    background-size:180px 220px,260px 300px,220px 270px,310px 350px;
 }
-section:not(.hero) > .grid > .card,
-section:not(.hero) > .grid > a.card{
-  min-height:0;
+.blobs {
+    position:fixed;
+    inset:0;
+    z-index:-2;
+    pointer-events:none;
+    overflow:hidden;
 }
-section:not(.hero) .card h3{font-size:.88rem;line-height:1.35;margin:0 0 4px}
-section:not(.hero) .card p{font-size:.78rem;line-height:1.45}
-section:not(.hero) .ico{font-size:1.35rem;margin-bottom:4px}
-section:not(.hero) .gi{width:38px;height:38px;border-radius:12px;margin-bottom:7px}
-section:not(.hero) .gi svg{width:17px;height:17px}
-section:not(.hero) .links{gap:4px;margin-top:7px}
-section:not(.hero) .links a{padding:6px 8px;font-size:.72rem;line-height:1.35;border-radius:9px;gap:5px}
-section:not(.hero) .tag{font-size:.64rem;padding:2px 8px;margin:5px 4px 0 0}
-section:not(.hero) .stats{gap:6px;margin-top:10px}
-section:not(.hero) .stats b{font-size:1.12rem}
-section:not(.hero) .stats span{font-size:.68rem}
-@media(max-width:600px){
-  section:not(.hero) > .grid{grid-template-columns:minmax(0,1fr);gap:9px}
-  section:not(.hero) > .card,
-  section:not(.hero) > .grid > .card,
-  section:not(.hero) > .grid > a.card{padding:12px 14px;border-radius:15px}
-  section:not(.hero) .card h3{font-size:.86rem}
-  section:not(.hero) .card p{font-size:.76rem}
-  section:not(.hero) .gi{width:35px;height:35px}
-  section:not(.hero) .gi svg{width:16px;height:16px}
+.blobs i {
+    position:absolute;
+    border-radius:50%;
+    filter:blur(14px);
+    opacity:.6;
+    animation:drift 22s ease-in-out infinite alternate;
 }
-
-
-/* Transisi Home <-> Personal: ringan, tanpa overlay fullscreen atau reflow paksa. */
-@keyframes pageEnterSmooth{
-  from{opacity:0;transform:translate3d(0,7px,0)}
-  to{opacity:1;transform:translate3d(0,0,0)}
+.blobs i:nth-child(1) {
+    width:70vmax;
+    height:70vmax;
+    top:-30%;
+    left:-30%;
+    background:radial-gradient(circle,rgba(19,92,255,.42),transparent 66%);
 }
-body.page-transition.pv #personal,
-body.page-transition:not(.pv) #home{
-  animation:pageEnterSmooth .22s cubic-bezier(.2,.75,.25,1) both;
-  will-change:opacity,transform;
+.blobs i:nth-child(2) {
+    width:58vmax;
+    height:58vmax;
+    right:-30%;
+    bottom:-22%;
+    background:radial-gradient(circle,rgba(0,178,255,.28),transparent 68%);
+    animation-delay:-6s;
 }
-
-
-/* Hilangkan highlight biru saat elemen disentuh atau ditahan di perangkat mobile */
-html, body, body *{
-  -webkit-tap-highlight-color:transparent !important;
-  -webkit-touch-callout:none;
-  -webkit-user-select:none;
-  user-select:none;
+.blobs i:nth-child(3) {
+    width:38vmax;
+    height:38vmax;
+    top:31%;
+    left:42%;
+    background:radial-gradient(circle,rgba(42,93,255,.22),transparent 69%);
+    animation-delay:-11s;
 }
-::selection{background:transparent;color:inherit}
-::-moz-selection{background:transparent;color:inherit}
-a,button,.card,.menu,.menu a,.btn,.mini,.pin-key,h1,h2,h3,p,span,b,strong{
-  -webkit-tap-highlight-color:transparent !important;
-  outline-color:transparent;
+@keyframes drift {
+    to {
+        transform:translate3d(8vw,6vh,0);
+    }
 }
-a:focus,a:focus-visible,button:focus,button:focus-visible,.card:focus,.card:focus-visible{
-  outline:none;
+#stars {
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    opacity:.5;
+    pointer-events:none;
+    overflow:hidden;
 }
-input,textarea{
-  -webkit-user-select:text;
-  user-select:text;
+#stars i {
+    position:absolute;
+    inset:0;
+    animation:fall 55s linear infinite;
 }
-
-/* Smooth page movement; keep the original Home logo dimensions unchanged */
-html{scroll-behavior:smooth;scroll-padding-top:70px;scrollbar-gutter:stable}
-body{overscroll-behavior-y:none;-webkit-overflow-scrolling:touch}
-/* Preserve the current Home logo exactly as it was in the previous file. */
-.logo{width:156px;height:156px;margin:0 auto 8px;box-shadow:inset 0 2px 4px rgba(255,255,255,.7),inset 0 -8px 20px rgba(56,189,248,.3),0 0 72px rgba(56,189,248,.28),0 0 34px rgba(37,99,235,.28)}
-@media(max-width:600px){.logo{width:140px;height:140px}}
-/* Restore the previous sidebar interaction: hold and drag the glass indicator. */
-.menu{z-index:120;pointer-events:none;overscroll-behavior:contain}
-.menu.open{pointer-events:auto}
-.menu a{display:block;width:100%;position:relative;z-index:1;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
-.menu,.menu *{touch-action:none}
-.menu.dragging{cursor:grabbing;overscroll-behavior:contain}
-.menu.dragging a{cursor:grabbing}
-.menu-indicator{will-change:transform,height}
-.rv{transition:opacity .48s ease,transform .48s cubic-bezier(.2,.7,.2,1)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv,.menu,.menu-indicator{transition:none!important}body.page-transition.pv #personal,body.page-transition:not(.pv) #home{animation:none!important}}
-
-
-/* Responsif interaksi: transisi ringkas dan rendering scroll lebih ringan. */
-html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
-body{overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
-section,.card,.menu,.menu-indicator{backface-visibility:hidden}
-@media (hover:none),(pointer:coarse){
- .card:hover{transform:none;box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -1px 2px rgba(255,255,255,.1),inset 0 0 30px rgba(255,255,255,.04),0 12px 40px rgba(0,0,0,.35)}
- .card:hover::before{transform:translateX(-120%) rotate(8deg)}
- .btn:hover{transform:none}
+#stars .s1 {
+    background-image:radial-gradient(1px 1px at 30px 40px,#fff 60%,transparent),radial-gradient(1px 1px at 120px 190px,#fff 60%,transparent),radial-gradient(1px 1px at 200px 90px,#fff 60%,transparent);
+    background-size:250px 250px;
+    --travel:250px;
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{will-change:auto}}
-
-/* Header music: icon only, no text, tile, border, or glass box */
-.music-toggle{display:inline-grid;place-items:center;width:36px;height:40px;padding:0;margin-left:auto;margin-right:8px;border:0;border-radius:0;background:transparent;box-shadow:none;color:var(--text);cursor:pointer;-webkit-tap-highlight-color:transparent}
-.music-toggle-icon{display:grid;place-items:center;width:24px;height:24px;color:#dff4ff;font-size:1.15rem;line-height:1;transition:color .18s,text-shadow .18s,transform .18s}
-.music-toggle.is-playing .music-toggle-icon{color:#7dd3fc;text-shadow:0 0 10px rgba(56,189,248,.9);transform:scale(1.05)}
-.music-toggle:focus-visible{outline:2px solid #7dd3fc;outline-offset:2px;border-radius:8px}
-.music-track{cursor:pointer}
-/* Music icon uses the same compact Liquid Glass tile as the Tools card */
-.music-heading{display:block}
-.music-heading-icon{position:relative;display:inline-grid;place-items:center;vertical-align:middle;width:38px;height:38px;margin:0 8px 0 0;border-radius:12px;background:linear-gradient(135deg,rgba(255,255,255,.3),rgba(255,255,255,.05) 55%,rgba(37,99,235,.24));border:1px solid rgba(255,255,255,.38);box-shadow:inset 0 1px 1px rgba(255,255,255,.8),inset 0 -5px 10px rgba(56,189,248,.22),0 5px 14px rgba(0,0,0,.28);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.music-heading-icon::after{content:"";position:absolute;top:3px;left:5px;width:58%;height:34%;border-radius:50%;background:linear-gradient(rgba(255,255,255,.58),transparent);opacity:.55;pointer-events:none}
-.music-heading-icon svg{position:relative;z-index:1;width:17px;height:17px;fill:none;stroke:#dff4ff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 4px rgba(56,189,248,.4))}
-@media(max-width:600px){.music-heading-icon{width:35px;height:35px}.music-heading-icon svg{width:16px;height:16px}}
-.music-player{display:grid;gap:14px}
-.music-now{display:flex;align-items:center;gap:14px;min-width:0}
-.music-art{width:58px;height:58px;flex:0 0 58px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(37,99,235,.8),rgba(56,189,248,.28));border:1px solid rgba(255,255,255,.24);font-size:1.55rem;box-shadow:inset 0 1px 2px rgba(255,255,255,.45),0 6px 20px rgba(0,0,0,.25)}
-.music-meta{min-width:0;flex:1}.music-meta strong{display:block;overflow-wrap:anywhere}.music-meta small{color:var(--muted)}
-.music-list{display:grid;gap:9px}
-.music-track{display:flex;align-items:center;gap:12px;width:100%;text-align:left;color:var(--text);padding:12px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.055);cursor:pointer;transition:background .16s,border-color .16s}
-.music-track.active{background:rgba(37,99,235,.2);border-color:rgba(56,189,248,.55)}
-.music-track .track-no{color:var(--b);font-weight:700}.music-track .track-name{flex:1;min-width:0;font-weight:600}.music-track .track-play{font-size:1.05rem;color:#fff}
-.music-audio{width:100%;height:42px;accent-color:#38bdf8}
-@media(prefers-reduced-motion:reduce){.music-track{transition:none}}
-
-
-/* Final fixes: prevent mobile pinch zoom and size title underlines to their text. */
-html,body{
-  touch-action:pan-x pan-y;
+#stars .s2 {
+    background-image:radial-gradient(1.4px 1.4px at 60px 80px,#d7dcff 60%,transparent),radial-gradient(1.4px 1.4px at 300px 50px,#d7dcff 60%,transparent),radial-gradient(1.4px 1.4px at 180px 260px,#d7dcff 60%,transparent);
+    background-size:400px 400px;
+    animation-duration:75s;
+    --travel:400px;
 }
-h2{
-  display:table;
-  width:fit-content;
-  max-width:100%;
+@keyframes fall {
+    to {
+        transform:translateY(var(--travel));
+    }
 }
-h2::after{
-  width:100%;
-  max-width:100%;
+.music-float {
+    position:fixed;
+    right:max(18px,calc((100vw - 520px)/2 + 16px));
+    bottom:calc(84px + env(safe-area-inset-bottom,0px));
+    z-index:151;
+    display:grid;
+    place-items:center;
+    width:48px;
+    height:48px;
+    border:1px solid rgba(81,176,255,.68);
+    border-radius:18px;
+    background:linear-gradient(110deg,rgba(21,84,184,.78),rgba(5,22,63,.9) 54%,rgba(13,52,126,.78));
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.28),0 0 22px rgba(0,105,255,.3),0 12px 26px rgba(0,0,0,.4);
+    backdrop-filter:blur(18px);
 }
-
-</style>
-</head>
-<body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="ig" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="24"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#7dd3fc"/></linearGradient></defs></svg>
-<div class="blobs"><i></i><i></i><i></i></div>
-<div id="stars"><i class="s1"></i><i class="s2"></i><i class="s3"></i></div>
-<nav><b>✦ Dhikzzz</b><button class="music-toggle" id="musicToggle" type="button" aria-label="Matikan musik header" aria-pressed="false"><span class="music-toggle-icon" aria-hidden="true">▶</span></button><button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span class="ic ic-menu"><i></i><i></i><i></i></span><span class="ic ic-x"><i></i><i></i></span></button><div class="menu" id="menu"><a href="#home">Home</a><a href="#projects">Projects</a><a href="#websites">Websites</a><a href="#music">Music</a><a href="#contact">Contact</a><a href="#personal">Personal</a></div></nav>
-
-<section class="hero" id="home">
-  <div class="logo"><img src="https://raw.githubusercontent.com/DhikzzzSG/Dhikzzz/main/Dhikzzz_SiGa.gif" alt="Dhikzzz SiGa"></div>
-  <script>
-  (()=>{const logo=document.querySelector('.logo');if(!logo)return;logo.addEventListener('contextmenu',e=>e.preventDefault());logo.addEventListener('dragstart',e=>e.preventDefault());logo.addEventListener('selectstart',e=>e.preventDefault());})();
-  </script>
-  <h1>Dhikzzz</h1>
-  <div class="role" id="role"></div>
-  <p>Website gabut untuk menyimpan data diri sendiri.</p>
-  <div class="btns">
-    <a class="btn p" href="#projects">Lihat Proyek</a>
-    <a class="btn" href="https://dhikzzzgalaxy.vercel.app/" target="_blank" rel="noopener">Dhikzzz Galaxy ↗</a>
+.music-toggle {
+    display:grid;
+    place-items:center;
+    width:100%;
+    height:100%;
+    border:0;
+    border-radius:inherit;
+    background:transparent;
+    color:#d9f7ff;
+    cursor:pointer;
+    font-size:1.1rem;
+}
+.music-toggle.is-playing {
+    color:var(--cyan);
+    text-shadow:0 0 12px var(--cyan);
+}
+.music-float:active {
+    transform:scale(.94);
+}
+section,footer {
+    position:relative;
+    z-index:1;
+    width:min(100%,560px);
+    max-width:560px;
+    margin-inline:auto;
+}
+section {
+    padding:38px 16px 12px;
+}
+.hero {
+    padding:132px 20px 34px;
+    text-align:center;
+}
+.logo {
+    width:154px;
+    height:154px;
+    margin:5px auto 16px;
+    overflow:hidden;
+    border:1px solid rgba(106,207,255,.8);
+    border-radius:50%;
+    background:radial-gradient(circle at 36% 26%,rgba(255,255,255,.62),rgba(255,255,255,.05) 43%,rgba(22,108,255,.38));
+    box-shadow:inset 0 2px 5px rgba(255,255,255,.86),0 0 22px rgba(0,157,255,.65),0 0 74px rgba(31,86,255,.55);
+    animation:float 5s ease-in-out infinite;
+}
+.logo img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    pointer-events:none;
+    user-select:none;
+}
+@keyframes float {
+    50% {
+        transform:translateY(-10px);
+    }
+}
+h1 {
+    margin:0 0 2px;
+    font-size:clamp(3.15rem,14vw,4.8rem);
+    letter-spacing:-.08em;
+    line-height:1;
+    background:linear-gradient(90deg,#fff,var(--blue),var(--cyan));
+    -webkit-background-clip:text;
+    color:transparent;
+}
+.role {
+    color:#53d8ff;
+    font-size:.92rem;
+    font-weight:700;
+    letter-spacing:.04em;
+}
+.hero p {
+    max-width:330px;
+    margin:14px auto 8px;
+    color:#c1d8f6;
+    font-size:.86rem;
+}
+.btns {
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:9px;
+    margin-top:15px;
+}
+.btn {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:42px;
+    padding:10px 20px;
+    border:1px solid rgba(85,194,255,.65);
+    border-radius:16px;
+    color:var(--text);
+    background:linear-gradient(145deg,rgba(51,151,255,.5),rgba(10,49,126,.66));
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.34),0 0 16px rgba(17,113,255,.28);
+    font-size:.83rem;
+    font-weight:700;
+    text-decoration:none;
+    transition:transform .18s;
+}
+.btn.p {
+    background:linear-gradient(135deg,#149dff,#214fe8 75%);
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.58),0 0 22px rgba(20,131,255,.58);
+}
+.btn:hover {
+    transform:translateY(-3px);
+}
+h2 {
+    display:table;
+    margin:0 0 16px;
+    font-size:1.5rem;
+    line-height:1.1;
+    letter-spacing:-.03em;
+}
+h2::after {
+    content:"";
+    display:block;
+    width:100%;
+    height:2px;
+    margin-top:7px;
+    background:linear-gradient(90deg,#30d8ff,#2273ff,transparent);
+}
+.grid {
+    display:grid;
+    grid-template-columns:1fr;
+    gap:11px;
+}
+.card {
+    position:relative;
+    min-width:0;
+    padding:15px;
+    overflow:hidden;
+    border:1px solid rgba(78,180,255,.58);
+    border-radius:20px;
+    background:linear-gradient(135deg,rgba(20,97,207,.52),rgba(5,27,71,.86) 64%,rgba(10,64,143,.54));
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.28),0 0 18px rgba(20,111,255,.18),0 10px 24px rgba(0,0,0,.28);
+    transition:transform .18s,box-shadow .18s;
+}
+.card::before {
+    content:"";
+    position:absolute;
+    top:-60%;
+    left:-30%;
+    width:70%;
+    height:160%;
+    background:linear-gradient(105deg,transparent 32%,rgba(119,222,255,.18) 50%,transparent 68%);
+    transform:translateX(-120%) rotate(8deg);
+    transition:transform .55s;
+    pointer-events:none;
+}
+.card:hover {
+    transform:translateY(-3px);
+    border-color:rgba(113,215,255,.84);
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.4),0 0 24px rgba(15,128,255,.32),0 15px 30px rgba(0,0,0,.34);
+}
+.card:hover::before {
+    transform:translateX(260%) rotate(8deg);
+}
+.card h3 {
+    margin:0 0 6px;
+    color:#f5fbff;
+    font-size:1rem;
+    line-height:1.3;
+}
+.card p {
+    margin:0;
+    color:#b9d2f1;
+    font-size:.8rem;
+    line-height:1.45;
+}
+.gi {
+    position:relative;
+    display:grid;
+    place-items:center;
+    width:42px;
+    height:42px;
+    margin-bottom:8px;
+    border:1px solid rgba(110,218,255,.7);
+    border-radius:14px;
+    background:linear-gradient(145deg,rgba(64,189,255,.5),rgba(8,59,158,.7));
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.48),0 0 16px rgba(0,140,255,.38);
+}
+.gi svg {
+    width:20px;
+    height:20px;
+    fill:none;
+    stroke:#dff4ff;
+    stroke-width:1.8;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+.tag {
+    display:inline-block;
+    margin:5px 4px 0 0;
+    padding:4px 9px;
+    border:1px solid rgba(89,197,255,.5);
+    border-radius:999px;
+    color:#d0efff;
+    background:rgba(22,130,255,.3);
+    font-size:.67rem;
+}
+.links {
+    display:grid;
+    gap:6px;
+    margin-top:10px;
+}
+.links a {
+    display:flex;
+    justify-content:space-between;
+    gap:8px;
+    padding:9px 11px;
+    border:1px solid rgba(71,176,255,.46);
+    border-radius:13px;
+    color:var(--text);
+    background:linear-gradient(100deg,rgba(18,99,216,.5),rgba(7,37,94,.64));
+    font-size:.78rem;
+    text-decoration:none;
+    overflow-wrap:anywhere;
+}
+.links a span {
+    color:var(--cyan);
+}
+.editing-card {
+    padding:13px;
+}
+.editing-media {
+    height:178px;
+    margin-bottom:13px;
+    display:grid;
+    place-items:center;
+    overflow:hidden;
+    border:1px solid rgba(73,170,255,.35);
+    border-radius:16px;
+    background:rgba(0,4,18,.55);
+}
+.editing-media img,.editing-media video {
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+.editing-open {
+    color:var(--cyan);
+    font-size:.8rem;
+    text-decoration:none;
+}
+.music-player {
+    display:grid;
+    gap:12px;
+}
+.music-list {
+    display:grid;
+    gap:7px;
+}
+.music-track {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    width:100%;
+    padding:11px 12px;
+    border:1px solid rgba(74,177,255,.42);
+    border-radius:15px;
+    color:var(--text);
+    background:linear-gradient(100deg,rgba(16,92,202,.48),rgba(7,35,88,.65));
+    text-align:left;
+    cursor:pointer;
+}
+.music-track.active {
+    border-color:rgba(113,222,255,.82);
+    background:linear-gradient(100deg,rgba(12,157,255,.7),rgba(34,76,220,.52));
+    box-shadow:0 0 18px rgba(0,148,255,.32);
+}
+.track-no {
+    color:var(--cyan);
+    font-weight:700;
+}
+.track-name {
+    flex:1;
+    min-width:0;
+    font-size:.83rem;
+    font-weight:600;
+}
+.track-play {
+    font-size:.92rem;
+}
+.music-audio {
+    width:100%;
+    accent-color:var(--cyan);
+}
+.pers {
+    min-height:100vh;
+    padding:126px 16px 24px;
+}
+.account-title {
+    display:none;
+}
+.lockc {
+    text-align:center;
+    width:min(100%,360px);
+    margin:auto;
+}
+.lock-icon {
+    width:67px;
+    height:67px;
+    margin:0 auto 14px;
+    display:grid;
+    place-items:center;
+    border:1px solid rgba(103,214,255,.72);
+    border-radius:22px;
+    background:radial-gradient(circle,rgba(21,163,255,.55),rgba(9,44,118,.78));
+    box-shadow:inset 0 1px 2px rgba(255,255,255,.5),0 0 30px rgba(0,157,255,.55);
+}
+.lock-icon svg {
+    width:29px;
+    fill:none;
+    stroke:#eaf8ff;
+    stroke-width:1.7;
+}
+.pin-dots {
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin:15px auto 9px;
+}
+.pin-dot {
+    width:12px;
+    height:12px;
+    border:1.5px solid rgba(113,203,255,.72);
+    border-radius:50%;
+    background:rgba(255,255,255,.05);
+}
+.pin-dot.filled {
+    border-color:#fff;
+    background:#fff;
+    box-shadow:0 0 14px rgba(80,206,255,.9);
+}
+.pinin {
+    position:absolute!important;
+    width:1px!important;
+    height:1px!important;
+    opacity:0!important;
+    pointer-events:none;
+}
+.pinpad {
+    display:grid;
+    grid-template-columns:repeat(3,64px);
+    justify-content:center;
+    gap:11px;
+    margin-top:18px;
+}
+.pin-key {
+    height:58px;
+    border:1px solid rgba(95,197,255,.62);
+    border-radius:50%;
+    color:#f1f7ff;
+    background:radial-gradient(circle at 35% 25%,rgba(89,187,255,.52),rgba(10,47,120,.88) 68%);
+    box-shadow:inset 0 1px 2px rgba(255,255,255,.38),0 0 16px rgba(0,117,255,.22),0 7px 15px rgba(0,0,0,.28);
+    font:600 1.2rem system-ui;
+    cursor:pointer;
+}
+.pin-key:active {
+    transform:scale(.92);
+}
+.pin-key.action,.pin-key.clear {
+    font-size:1rem;
+    color:#bae6fd;
+}
+.err {
+    min-height:1.4em;
+    color:#7dd3fc;
+    font-size:.88rem;
+}
+.shake {
+    animation:shake .35s;
+}
+@keyframes shake {
+    25% {
+        transform:translateX(-8px);
+    }
+    75% {
+        transform:translateX(8px);
+    }
+}
+#acc {
+    padding:14px;
+    border:1px solid rgba(76,177,255,.5);
+    border-radius:22px;
+    background:rgba(3,21,57,.72);
+}
+.personal-group {
+    display:block;
+    margin:0 0 14px;
+    padding:14px;
+    border:1px solid rgba(80,173,255,.4);
+    border-radius:17px;
+    background:linear-gradient(145deg,rgba(17,84,176,.35),rgba(4,23,61,.8));
+}
+.personal-group h3 {
+    padding-bottom:10px;
+    margin:0 0 10px;
+    border-bottom:1px solid rgba(255,255,255,.12);
+    font-size:.95rem;
+}
+.account-label {
+    margin:12px 0 2px;
+    color:var(--muted);
+    font-size:.76rem;
+    font-weight:700;
+}
+.row {
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:8px 0;
+    border-bottom:1px solid rgba(255,255,255,.1);
+}
+.row:last-child {
+    border:0;
+}
+.row span {
+    width:52px;
+    flex:none;
+    color:var(--muted);
+    font-size:.8rem;
+}
+.row b {
+    flex:1;
+    min-width:0;
+    overflow-x:auto;
+    white-space:nowrap;
+    font-size:.88rem;
+}
+.mini {
+    flex:none;
+    padding:5px 10px;
+    border:1px solid rgba(89,198,255,.5);
+    border-radius:99px;
+    color:var(--text);
+    background:rgba(28,131,255,.28);
+    font-size:.72rem;
+    cursor:pointer;
+}
+body.pv>section:not(#personal) {
+    display:none;
+}
+body:not(.pv)#personal {
+    display:none;
+}
+body.pv:not(.unlocked) footer {
+    display:none;
+}
+body.pv:not(.unlocked) #personal {
+    height:100svh;
+    display:flex;
+    align-items:center;
+    padding:0 16px;
+}
+body.pv.unlocked #personal {
+    display:block;
+    height:auto;
+    padding-top:126px;
+}
+body.pv.unlocked .account-title {
+    display:block;
+}
+body.pv.unlocked footer {
+    display:block;
+}
+.rv {
+    opacity:0;
+    transform:translateY(14px);
+    transition:opacity .48s,transform .48s;
+}
+.rv.on {
+    opacity:1;
+    transform:none;
+}
+footer {
+    padding:28px 16px 35px;
+    color:#7fa6d4;
+    font-size:.76rem;
+    text-align:center;
+}
+.mobile-dock {
+    touch-action:none;
+    position:fixed;
+    left:50%;
+    bottom:12px;
+    z-index:150;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    width:min(520px,calc(100% - 24px));
+    min-height:62px;
+    transform:translateX(-50%);
+    padding:11px 10px;
+    border:1px solid rgba(75,182,255,.72);
+    border-radius:28px;
+    background:linear-gradient(105deg,rgba(8,52,132,.94),rgba(5,23,70,.96));
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.3),0 0 26px rgba(0,113,255,.38),0 16px 34px rgba(0,0,0,.5);
+    backdrop-filter:blur(18px);
+}
+.mobile-dock a {
+    display:grid;
+    place-items:center;
+    gap:3px;
+    min-width:76px;
+    min-height:40px;
+    padding:8px 12px;
+    border-radius:17px;
+    color:#c6e1fa;
+    font-size:.72rem;
+    font-weight:700;
+    line-height:1.1;
+    text-decoration:none;
+}
+.mobile-dock a:hover {
+    background:rgba(25,150,255,.55);
+    color:#fff;
+}
+.page-transition #home,.page-transition #personal {
+    animation:enter .22s both;
+}
+@keyframes enter {
+    from {
+        opacity:0;
+        transform:translateY(7px);
+    }
+    to {
+        opacity:1;
+        transform:none;
+    }
+}
+@media(min-width:680px) {
+    body {
+        padding-bottom:34px;
+    }
+    .grid {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+    .hero {
+        padding-top:144px;
+    }
+}
+@media(max-width:420px) {
+    .music-float {
+        right:16px;
+        bottom:calc(82px + env(safe-area-inset-bottom,0px));
+    }
+    .logo {
+        width:138px;
+        height:138px;
+    }
+    .pinpad {
+        grid-template-columns:repeat(3,59px);
+        gap:10px;
+    }
+    .pin-key {
+        height:54px;
+    }
+    .mobile-dock a {
+        min-width:64px;
+        padding-inline:7px;
+    }
+}
+@media(prefers-reduced-motion:reduce) {
+    html {
+        scroll-behavior:auto;
+    }
+    .blobs i,#stars i,.logo,.rv,.page-transition #home,.page-transition #personal {
+        animation:none;
+        transition:none;
+    }
+    .card:hover,.btn:hover {
+        transform:none;
+    }
+}
+@media(max-width:600px) {
+    body {
+        padding-bottom:148px;
+    }
+    section {
+        padding-left:16px;
+        padding-right:16px;
+    }
+    .mobile-dock {
+        left:50%;
+        bottom:calc(10px + env(safe-area-inset-bottom,0px));
+        width:calc(100% - 20px);
+        min-height:64px;
+        padding:9px 8px;
+        border-radius:25px;
+    }
+    .mobile-dock a {
+        flex:1;
+        min-width:0;
+        min-height:44px;
+        padding:8px 4px;
+        border-radius:16px;
+        font-size:.74rem;
+    }
+    .music-float {
+        right:16px;
+        bottom:calc(88px + env(safe-area-inset-bottom,0px));
+        width:46px;
+        height:46px;
+    }
+    .music-toggle {
+        font-size:1rem;
+    }
+}
+@media(max-width:380px) {
+    .mobile-dock {
+        width:calc(100% - 16px);
+        padding:8px 6px;
+    }
+    .mobile-dock a {
+        padding-inline:2px;
+        font-size:.68rem;
+    }
+    .music-float {
+        right:13px;
+        bottom:calc(86px + env(safe-area-inset-bottom,0px));
+    }
+}
+.mobile-dock {
+    isolation:isolate;
+    overflow:hidden;
+    background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(25,105,220,.34) 42%,rgba(4,24,71,.78) 100%),linear-gradient(110deg,rgba(21,84,184,.72),rgba(5,22,63,.88) 54%,rgba(13,52,126,.74));
+    border-color:rgba(155,224,255,.66);
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.52),inset 0 -10px 24px rgba(0,22,85,.24),0 0 28px rgba(0,125,255,.34),0 18px 38px rgba(0,0,0,.48);
+}
+.dock-indicator {
+    position:absolute;
+    left:0;
+    top:0;
+    z-index:0;
+    width:0;
+    height:0;
+    border:1px solid rgba(164,231,255,.62);
+    border-radius:17px;
+    background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(47,161,255,.32) 46%,rgba(4,24,71,.4));
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.52),inset 0 -5px 12px rgba(0,26,92,.24),0 0 18px rgba(39,172,255,.28);
+    pointer-events:none;
+    transform:translate(0,0);
+    transition:transform .22s cubic-bezier(.2,.8,.2,1),width .22s,height .22s;
+}
+.mobile-dock.dragging .dock-indicator {
+    transition:none;
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.52),0 0 22px rgba(39,172,255,.4);
+}
+.mobile-dock a {
+    position:relative;
+    z-index:1;
+    border:1px solid transparent;
+    background:transparent;
+    box-shadow:none;
+    transition:none;
+    outline:none;
+    -webkit-tap-highlight-color:transparent;
+}
+.mobile-dock a:hover,.mobile-dock a:focus,.mobile-dock a:focus-visible,.mobile-dock a:active {
+    border-color:transparent;
+    background:transparent;
+    box-shadow:none;
+    transform:none;
+    outline:none;
+}
+html,body,body * {
+    -webkit-tap-highlight-color:transparent!important;
+    -webkit-touch-callout:none;
+}
+a,button,.card,.btn,.mini,.pin-key,.music-track {
+    outline:none;
+    -webkit-focus-ring-color:transparent;
+}
+a:focus,a:focus-visible,button:focus,button:focus-visible,.card:focus,.card:focus-visible,.btn:focus,.btn:focus-visible,.mini:focus,.mini:focus-visible,.pin-key:focus,.pin-key:focus-visible,.music-track:focus,.music-track:focus-visible {
+    outline:none;
+    box-shadow:none;
+}
+::selection {
+    background:transparent;
+    color:inherit;
+}
+::-moz-selection {
+    background:transparent;
+    color:inherit;
+}
+.app-page {
+    display:none!important;
+}
+.app-page.is-active {
+    display:block!important;
+}
+.app-page[data-page="profile"] {
+    min-height:100vh;
+}
+.app-page[data-page="profile"].is-active {
+    display:flex!important;
+    align-items:center;
+}
+.app-page[data-page="profile"].is-active.unlocked {
+    display:block!important;
+    align-items:initial;
+}
+@media (min-width:680px) and (max-width:1099px) {
+    body {
+        padding-bottom:118px;
+    }
+    section,footer {
+        width:min(calc(100% - 64px),900px);
+        max-width:900px;
+    }
+    .hero {
+        padding:92px 28px 48px;
+    }
+    .hero p {
+        max-width:520px;
+        font-size:.95rem;
+    }
+    .grid {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:16px;
+    }
+    .card {
+        padding:18px;
+    }
+    .music-player {
+        max-width:900px;
+        margin-inline:auto;
+    }
+    .pers {
+        max-width:620px;
+        margin-inline:auto;
+    }
+    .mobile-dock {
+        width:min(680px,calc(100% - 64px));
+        min-height:68px;
+        padding:12px 14px;
+        border-radius:30px;
+    }
+    .mobile-dock a {
+        min-width:112px;
+        min-height:44px;
+        padding:9px 16px;
+        font-size:.8rem;
+    }
+    .music-float {
+        right:max(28px,calc((100vw - 680px)/2 + 16px));
+        bottom:calc(94px + env(safe-area-inset-bottom,0px));
+    }
+}
+@media (min-width:1100px) {
+    body {
+        padding-bottom:112px;
+    }
+    section,footer {
+        width:min(calc(100% - 112px),1120px);
+        max-width:1120px;
+    }
+    .hero {
+        padding:78px 36px 54px;
+    }
+    .logo {
+        width:176px;
+        height:176px;
+        margin-bottom:20px;
+    }
+    h1 {
+        font-size:clamp(4rem,7vw,6.2rem);
+    }
+    .hero p {
+        max-width:620px;
+        font-size:1rem;
+    }
+    .btns {
+        gap:12px;
+        margin-top:22px;
+    }
+    .btn {
+        min-height:46px;
+        padding-inline:24px;
+    }
+    .grid {
+        grid-template-columns:repeat(3,minmax(0,1fr));
+        gap:18px;
+    }
+    .card {
+        padding:19px;
+        border-radius:22px;
+    }
+    .card h3 {
+        font-size:1.05rem;
+    }
+    .card p {
+        font-size:.84rem;
+    }
+    .editing-media {
+        height:210px;
+    }
+    .music-player {
+        max-width:960px;
+        margin-inline:auto;
+    }
+    .pers {
+        max-width:720px;
+        margin-inline:auto;
+    }
+    .mobile-dock {
+        width:min(760px,calc(100% - 112px));
+        min-height:72px;
+        padding:13px 16px;
+        border-radius:32px;
+    }
+    .mobile-dock a {
+        min-width:132px;
+        min-height:46px;
+        padding:10px 20px;
+        font-size:.82rem;
+    }
+    .music-float {
+        right:max(34px,calc((100vw - 760px)/2 + 18px));
+        bottom:calc(98px + env(safe-area-inset-bottom,0px));
+        width:52px;
+        height:52px;
+    }
+}
+@media (min-width:680px) {
+    #projects .grid {
+        grid-template-columns:minmax(0,560px);
+        justify-content:center;
+    }
+}
+@media (max-width:600px) {
+    html {
+        scroll-behavior:auto;
+    }
+    body::before {
+        opacity:.18;
+    }
+    #stars {
+        display:none;
+    }
+    .blobs i {
+        animation:none!important;
+        filter:none;
+        opacity:.28;
+    }
+    .logo {
+        animation:none!important;
+    }
+    .card::before {
+        display:none;
+    }
+    .card,.btn,.music-track,.pin-key {
+        transition:none!important;
+    }
+    .card {
+        box-shadow:inset 0 1px 1px rgba(255,255,255,.2),0 5px 12px rgba(0,0,0,.2);
+    }
+    .card:hover,.btn:hover {
+        transform:none;
+    }
+    .mobile-dock,.music-float {
+        backdrop-filter:none;
+        -webkit-backdrop-filter:none;
+        box-shadow:inset 0 1px 1px rgba(255,255,255,.34),0 8px 18px rgba(0,0,0,.3);
+    }
+    .mobile-dock {
+        background:linear-gradient(105deg,rgba(8,52,132,.97),rgba(5,23,70,.98));
+    }
+    .music-float {
+        background:linear-gradient(110deg,rgba(21,84,184,.94),rgba(5,22,63,.98) 54%,rgba(13,52,126,.94));
+    }
+    .pin-key {
+        box-shadow:inset 0 1px 1px rgba(255,255,255,.28),0 5px 10px rgba(0,0,0,.24);
+    }
+}
+.app-page[data-page="profile"] .account-title {
+    display:block;
+    width:100%;
+    margin:0 auto 22px;
+    text-align:center;
+}
+.app-page[data-page="profile"].is-active {
+    flex-direction:column;
+    justify-content:center;
+}
+@media (max-width:600px) {
+    .app-page[data-page="profile"] .account-title {
+        margin-bottom:18px;
+        font-size:1.35rem;
+    }
+}
+@media (max-width:600px) {
+    body.pv:not(.unlocked) #personal {
+        padding-top:24px!important;
+    }
+}
+.app-page[data-page="profile"] .account-title {
+    display:none;
+}
+body.pv.unlocked .app-page[data-page="profile"] .account-title {
+    display:block;
+}
+body.pv.unlocked #personal {
+    padding-top:38px!important;
+}
+@media (max-width:600px) {
+    body.pv.unlocked #personal {
+        padding-top:38px!important;
+    }
+}
+body.pv:not(.unlocked) {
+    height:100svh;
+    min-height:100svh;
+    overflow:hidden;
+    padding-bottom:0!important;
+}
+body.pv:not(.unlocked) #personal {
+    height:100svh;
+    min-height:0;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:54px 16px 118px!important;
+}
+body.pv:not(.unlocked) #personal .lockc {
+    margin:0 auto;
+}
+@media (max-width:600px) {
+    body.pv:not(.unlocked) #personal {
+        padding-top:32px!important;
+        padding-bottom:108px!important;
+    }
+    .pinpad {
+        margin-top:14px;
+    }
+}
+.pinpad {
+    width:max-content;
+    margin-left:auto!important;
+    margin-right:auto!important;
+    justify-content:center;
+}
+#personal .lockc {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    width:min(100%,360px);
+    margin:auto;
+    transform:translateY(12px);
+}
+#personal #lock[hidden] {
+    display:none!important;
+}
+#personal .lock-icon,#personal .pin-dots,#personal .pinpad {
+    margin-left:auto;
+    margin-right:auto;
+}
+#personal .lockc h3 {
+    width:100%;
+    text-align:center;
+}
+  </style>
+ </head>
+ <body>
+  <svg aria-hidden="true" height="0" style="position:absolute" width="0">
+   <defs>
+    <lineargradient gradientunits="userSpaceOnUse" id="ig" x1="0" x2="24" y1="0" y2="24">
+     <stop offset="0" stop-color="#ffffff">
+     </stop>
+     <stop offset="1" stop-color="#7dd3fc">
+     </stop>
+    </lineargradient>
+   </defs>
+  </svg>
+  <div class="blobs">
+   <i>
+   </i>
+   <i>
+   </i>
+   <i>
+   </i>
   </div>
-</section>
-
-
-<!-- Data Projects -->
-<section id="projects" class="rv">
-  <h2>Projects</h2>
-  <div class="grid">
-    <a class="card" href="https://dhikzzzgalaxy.vercel.app/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
-      <div class="gi" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="17" rx="2.8"/><path d="M2.5 8h19M6 5.8h.01M9 5.8h.01"/><circle cx="13" cy="14" r="4.1"/><path d="M8.9 14h8.2M13 9.9c1.2 1.1 1.8 2.5 1.8 4.1s-.6 3-1.8 4.1c-1.2-1.1-1.8-2.5-1.8-4.1s.6-3 1.8-4.1z"/></svg></div><h3>Dhikzzz Galaxy</h3>
-      <p>Situs unduhan aplikasi mod terbaik dengan tampilan gelap bertema galaksi.</p>
-      <span class="tag">Web</span><span class="tag">Mod APK</span><span class="tag">Vercel</span>
+  <div id="stars">
+   <i class="s1">
+   </i>
+   <i class="s2">
+   </i>
+   <i class="s3">
+   </i>
+  </div>
+  <section class="hero app-page is-active" data-page="home" id="home">
+   <div class="logo">
+    <img alt="Dhikzzz SiGa" src="https://raw.githubusercontent.com/DhikzzzSG/Dhikzzz/main/Dhikzzz_SiGa.gif"/>
+   </div>
+   <h1>
+    Dhikzzz
+   </h1>
+   <div class="role" id="role">
+   </div>
+   <p>
+    Website gabut untuk menyimpan data diri sendiri.
+   </p>
+   <div class="btns">
+    <a class="btn p" href="explore.html">
+     Lihat Explore
     </a>
-  </div>
-</section>
-
-
-<!-- Data Website -->
-<section id="websites" class="rv">
-  <h2>Websites</h2>
-  <div class="grid">
-    <div class="card"><div class="gi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.6-1.7"/><path d="M12 15v2"/></svg></div><h3>Bypass ShortLink</h3><div class="links"><a href="https://bypassurl.com" target="_blank" rel="noopener">bypassurl.com<span>↗</span></a><a href="https://safebypass.vercel.app" target="_blank" rel="noopener">safebypass.vercel.app<span>↗</span></a><a href="https://bypass.lc" target="_blank" rel="noopener">bypass.lc<span>↗</span></a><a href="https://bypass.city" target="_blank" rel="noopener">bypass.city<span>↗</span></a><a href="https://safelink-link-bypass.vercel.app" target="_blank" rel="noopener">safelink-link-bypass.vercel.app<span>↗</span></a></div></div>
-    <div class="card"><div class="gi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></div><h3>Find Preset AM</h3><div class="links"><a href="https://xiyu-find-preset.vercel.app" target="_blank" rel="noopener">xiyu-find-preset.vercel.app<span>↗</span></a><a href="https://presetools.my.id" target="_blank" rel="noopener">presetools.my.id<span>↗</span></a></div></div>
-    <div class="card"><div class="gi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3l3 6 3-6M12 9v12"/></svg></div><h3>AM Premium</h3><div class="links"><a href="https://am.rafaelxd.my.id" target="_blank" rel="noopener">am.rafaelxd.my.id<span>↗</span></a><a href="https://storyclean.biz.id" target="_blank" rel="noopener">storyclean.biz.id<span>↗</span></a></div></div>
-    <div class="card"><div class="gi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></div><h3>Compress Video</h3><div class="links"><a href="https://www.freeconvert.com/id/video-compressor" target="_blank" rel="noopener">freeconvert.com<span>↗</span></a></div></div>
-    <div class="card"><div class="gi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4M17 5h4M5 17v4M3 19h4"/></svg></div><h3>Enhance Videos and Photos</h3><div class="links"><a href="https://app.tensorpix.ai/videos" target="_blank" rel="noopener">app.tensorpix.ai<span>↗</span></a></div></div>
-    <div class="card"><div class="gi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/><path d="M10.5 12h3"/></svg></div><h3>AI</h3><div class="links"><a href="https://manus.im/app" target="_blank" rel="noopener">manus.im<span>↗</span></a><a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com<span>↗</span></a><a href="https://chat.z.ai" target="_blank" rel="noopener">chat.z.ai<span>↗</span></a><a href="https://gemini.google.com/app" target="_blank" rel="noopener">gemini.google.com<span>↗</span></a><a href="https://aistudio.google.com/apps" target="_blank" rel="noopener">aistudio.google.com<span>↗</span></a><a href="https://pocketbuilder.app" target="_blank" rel="noopener">pocketbuilder.app<span>↗</span></a><a href="https://suno.com" target="_blank" rel="noopener">suno.com<span>↗</span></a><a href="https://www.aisongmaker.io" target="_blank" rel="noopener">aisongmaker.io<span>↗</span></a></div></div>
-    <div class="card"><div class="gi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div><h3>Modder Apk</h3><div class="links"><a href="https://modded-by-yadi.blogspot.com/?m=1" target="_blank" rel="noopener">modded-by-yadi.blogspot.com<span>↗</span></a><a href="https://hanxxymodzapk.blogspot.com/?m=1" target="_blank" rel="noopener">hanxxymodzapk.blogspot.com<span>↗</span></a><a href="https://linktr.ee/xyroapk" target="_blank" rel="noopener">linktr.ee<span>↗</span></a></div></div>
-    <div class="card"><div class="gi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></div><h3>Downloaders</h3><div class="links"><a href="https://sunodown.com" target="_blank" rel="noopener">sunodown.com<span>↗</span></a><a href="https://spotdown.org" target="_blank" rel="noopener">spotdown.org<span>↗</span></a><a href="https://tikdown.net" target="_blank" rel="noopener">tikdown.net<span>↗</span></a></div></div>
-    <div class="card"><div class="gi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 8h4M3 12h4M3 16h4M17 8h4M17 12h4M17 16h4"/></svg></div><h3>Mentahan Video Cinematic</h3><div class="links"><a href="https://mixkit.co" target="_blank" rel="noopener">mixkit.co<span>↗</span></a></div></div>
-    <div class="card"><div class="gi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 7l10 7 10-7"/></svg></div><h3>Generator Email</h3><div class="links"><a href="https://temp-mail.org" target="_blank" rel="noopener">temp-mail.org<span>↗</span></a></div></div>
-    <div class="card"><div class="gi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div><h3>Tools</h3><div class="links"><a href="https://avesastudio.dev" target="_blank" rel="noopener">avesastudio.dev<span>↗</span></a><a href="https://www.freeconvert.com" target="_blank" rel="noopener">freeconvert.com<span>↗</span></a></div></div>
-  </div>
-</section>
-
-
-<!-- Data Music -->
-<section id="music" class="rv">
-  <h2>Music</h2>
-  <div class="card music-player">
-    <div class="music-list" id="musicList" aria-label="Daftar lagu">
-      <button class="music-track" type="button" data-track="0" aria-pressed="false"><span class="track-no">01</span><span class="track-name">Who I Am</span><span class="track-play">▶</span></button>
-      <button class="music-track" type="button" data-track="1" aria-pressed="false"><span class="track-no">02</span><span class="track-name">Di Balik Diamku</span><span class="track-play">▶</span></button>
-      <button class="music-track" type="button" data-track="2" aria-pressed="false"><span class="track-no">03</span><span class="track-name">Di Dalam Sunyi Malam</span><span class="track-play">▶</span></button>
+    <a class="btn" href="https://dhikzzzgalaxy.vercel.app/" rel="noopener" target="_blank">
+     Dhikzzz Galaxy ↗
+    </a>
+   </div>
+  </section>
+  <section class="rv app-page" data-page="explore" id="projects">
+   <h2>
+    Projects
+   </h2>
+   <div class="grid">
+    <a class="card" href="https://dhikzzzgalaxy.vercel.app/" rel="noopener" style="text-decoration:none;color:inherit" target="_blank">
+     <div aria-hidden="true" class="gi">
+      <svg viewbox="0 0 24 24">
+       <rect height="17" rx="2.8" width="19" x="2.5" y="3.5">
+       </rect>
+       <path d="M2.5 8h19M6 5.8h.01M9 5.8h.01">
+       </path>
+       <circle cx="13" cy="14" r="4.1">
+       </circle>
+       <path d="M8.9 14h8.2M13 9.9c1.2 1.1 1.8 2.5 1.8 4.1s-.6 3-1.8 4.1c-1.2-1.1-1.8-2.5-1.8-4.1s.6-3 1.8-4.1z">
+       </path>
+      </svg>
+     </div>
+     <h3>
+      Dhikzzz Galaxy
+     </h3>
+     <p>
+      Situs unduhan aplikasi mod terbaik dengan tampilan gelap bertema galaksi.
+     </p>
+     <span class="tag">
+      Web
+     </span>
+     <span class="tag">
+      Mod APK
+     </span>
+     <span class="tag">
+      Vercel
+     </span>
+    </a>
+   </div>
+  </section>
+  <section class="rv app-page" data-page="explore" id="websites">
+   <h2>
+    Websites
+   </h2>
+   <div class="grid">
+    <div class="card">
+     <div class="gi">
+      <svg aria-hidden="true" viewbox="0 0 24 24">
+       <rect height="10" rx="2" width="14" x="5" y="11">
+       </rect>
+       <path d="M8 11V7a4 4 0 0 1 7.6-1.7">
+       </path>
+       <path d="M12 15v2">
+       </path>
+      </svg>
+     </div>
+     <h3>
+      Bypass ShortLink
+     </h3>
+     <div class="links">
+      <a href="https://bypassurl.com" rel="noopener" target="_blank">
+       bypassurl.com
+       <span>
+        ↗
+       </span>
+      </a>
+      <a href="https://safebypass.vercel.app" rel="noopener" target="_blank">
+       safebypass.vercel.app
+       <span>
+        ↗
+       </span>
+      </a>
+      <a href="https://bypass.lc" rel="noopener" target="_blank">
+       bypass.lc
+       <span>
+        ↗
+       </span>
+      </a>
+      <a href="https://bypass.city" rel="noopener" target="_blank">
+       bypass.city
+       <span>
+        ↗
+       </span>
+      </a>
+      <a href="https://safelink-link-bypass.vercel.app" rel="noopener" target="_blank">
+       safelink-link-bypass.vercel.app
+       <span>
+        ↗
+       </span>
+      </a>
+     </div>
     </div>
-    <audio id="headerMusicAudio" preload="auto" playsinline loop></audio>
-    <audio id="menuMusicAudio" preload="none" playsinline></audio>
-  </div>
-</section>
-
-
-<!-- Data Contact -->
-<section id="contact" class="rv">
-  <h2>Contact</h2>
-  <div class="card" style="text-align:center">
+    <div class="card">
+     <div class="gi">
+      <svg aria-hidden="true" viewbox="0 0 24 24">
+       <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6">
+       </path>
+      </svg>
+     </div>
+     <h3>
+      Find Preset AM
+     </h3>
+     <div class="links">
+      <a href="https://xiyu-find-preset.vercel.app" rel="noopener" target="_blank">
+       xiyu-find-preset.vercel.app
+       <span>
+        ↗
+       </span>
+      </a>
+      <a href="https://presetools.my.id" rel="noopener" target="_blank">
+       presetools.my.id
+       <span>
+        ↗
+       </span>
+      </a>
+     </div>
+    </div>
+    <div class="card">
+     <div class="gi">
+      <svg aria-hidden="true" viewbox="0 0 24 24">
+       <path d="M6 3h12l4 6-10 12L2 9z">
+       </path>
+       <path d="M2 9h20M9 3l3 6 3-6M12 9v12">
+       </path>
+      </svg>
+     </div>
+     <h3>
+      AM Premium
+     </h3>
+     <div class="links">
+      <a href="https://am.rafaelxd.my.id" rel="noopener" target="_blank">
+       am.rafaelxd.my.id
+       <span>
+        ↗
+       </span>
+      </a>
+      <a href="https://storyclean.biz.id" rel="noopener" target="_blank">
+       storyclean.biz.id
+       <span>
+        ↗
+       </span>
+      </a>
+     </div>
+    </div>
+    <div class="card">
+     <div class="gi">
+      <svg aria-hidden="true" viewbox="0 0 24 24">
+       <path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7">
+       </path>
+      </svg>
+     </div>
+     <h3>
+      Compress Video
+     </h3>
+     <div class="links">
+      <a href="https://www.freeconvert.com/id/video-compressor" rel="noopener" target="_blank">
+       freeconvert.com
+       <span>
+        ↗
+       </span>
+      </a>
+     </div>
+    </div>
+    <div class="card">
+     <div class="gi">
+      <svg aria-hidden="true" viewbox="0 0 24 24">
+       <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z">
+       </path>
+       <path d="M19 3v4M17 5h4M5 17v4M3 19h4">
+       </path>
+      </svg>
+     </div>
+     <h3>
+      Enhance Videos and Photos
+     </h3>
+     <div class="links">
+      <a href="https://app.tensorpix.ai/videos" rel="noopener" target="_blank">
+       app.tensorpix.ai
+       <span>
+        ↗
+       </span>
+      </a>
+     </div>
+    </div>
+    <div class="card">
+     <div class="gi">
+      <svg aria-hidden="true" viewbox="0 0 24 24">
+       <rect height="10" rx="2" width="10" x="7" y="7">
+       </rect>
+       <path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3">
+       </path>
+       <path d="M10.5 12h3">
+       </path>
+      </svg>
+     </div>
+     <h3>
+      AI
+     </h3>
+     <div class="links">
+      <a href="https://manus.im/app" rel="noopener" target="_blank">
+       manus.im
+       <span>
+        ↗
+       </span>
+      </a>
+      <a href="https://chatgpt.com" rel="noopener" target="_blank">
+       chatgpt.com
+       <span>
+        ↗
+       </span>
+      </a>
+      <a href="https://chat.z.ai" rel="noopener" target="_blank">
+       chat.z.ai
+       <span>
+        ↗
+       </span>
+      </a>
+      <a href="https://gemini.google.com/app" rel="noopener" target="_blank">
+       gemini.google.com
+       <span>
+        ↗
+       </span>
+      </a>
+      <a href="https://aistudio.google.com/apps" rel="noopener" target="_blank">
+       aistudio.google.com
+       <span>
+        ↗
+       </span>
+      </a>
+      <a href="https://pocketbuilder.app" rel="noopener" target="_blank">
+       pocketbuilder.app
+       <span>
+        ↗
+       </span>
+      </a>
+      <a href="https://suno.com" rel="noopener" target="_blank">
+       suno.com
+       <span>
+        ↗
+       </span>
+      </a>
+      <a href="https://www.aisongmaker.io" rel="noopener" target="_blank">
+       aisongmaker.io
+       <span>
+        ↗
+       </span>
+      </a>
+     </div>
+    </div>
+    <div class="card">
+     <div class="gi">
+      <svg aria-hidden="true" viewbox="0 0 24 24">
+       <path d="M21 8l-9-5-9 5v8l9 5 9-5z">
+       </path>
+       <path d="M3 8l9 5 9-5M12 13v8">
+       </path>
+      </svg>
+     </div>
+     <h3>
+      Modder Apk
+     </h3>
+     <div class="links">
+      <a href="https://modded-by-yadi.blogspot.com/?m=1" rel="noopener" target="_blank">
+       modded-by-yadi.blogspot.com
+       <span>
+        ↗
+       </span>
+      </a>
+      <a href="https://hanxxymodzapk.blogspot.com/?m=1" rel="noopener" target="_blank">
+       hanxxymodzapk.blogspot.com
+       <span>
+        ↗
+       </span>
+      </a>
+      <a href="https://linktr.ee/xyroapk" rel="noopener" target="_blank">
+       linktr.ee
+       <span>
+        ↗
+       </span>
+      </a>
+     </div>
+    </div>
+    <div class="card">
+     <div class="gi">
+      <svg aria-hidden="true" viewbox="0 0 24 24">
+       <path d="M12 3v12M7 10l5 5 5-5M4 21h16">
+       </path>
+      </svg>
+     </div>
+     <h3>
+      Downloaders
+     </h3>
+     <div class="links">
+      <a href="https://sunodown.com" rel="noopener" target="_blank">
+       sunodown.com
+       <span>
+        ↗
+       </span>
+      </a>
+      <a href="https://spotdown.org" rel="noopener" target="_blank">
+       spotdown.org
+       <span>
+        ↗
+       </span>
+      </a>
+      <a href="https://tikdown.net" rel="noopener" target="_blank">
+       tikdown.net
+       <span>
+        ↗
+       </span>
+      </a>
+     </div>
+    </div>
+    <div class="card">
+     <div class="gi">
+      <svg aria-hidden="true" viewbox="0 0 24 24">
+       <rect height="18" rx="2" width="18" x="3" y="3">
+       </rect>
+       <path d="M7 3v18M17 3v18M3 8h4M3 12h4M3 16h4M17 8h4M17 12h4M17 16h4">
+       </path>
+      </svg>
+     </div>
+     <h3>
+      Mentahan Video Cinematic
+     </h3>
+     <div class="links">
+      <a href="https://mixkit.co" rel="noopener" target="_blank">
+       mixkit.co
+       <span>
+        ↗
+       </span>
+      </a>
+     </div>
+    </div>
+    <div class="card">
+     <div class="gi">
+      <svg aria-hidden="true" viewbox="0 0 24 24">
+       <rect height="14" rx="3" width="20" x="2" y="5">
+       </rect>
+       <path d="M2 7l10 7 10-7">
+       </path>
+      </svg>
+     </div>
+     <h3>
+      Generator Email
+     </h3>
+     <div class="links">
+      <a href="https://temp-mail.org" rel="noopener" target="_blank">
+       temp-mail.org
+       <span>
+        ↗
+       </span>
+      </a>
+     </div>
+    </div>
+    <div class="card">
+     <div class="gi">
+      <svg aria-hidden="true" viewbox="0 0 24 24">
+       <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z">
+       </path>
+      </svg>
+     </div>
+     <h3>
+      Tools
+     </h3>
+     <div class="links">
+      <a href="https://avesastudio.dev" rel="noopener" target="_blank">
+       avesastudio.dev
+       <span>
+        ↗
+       </span>
+      </a>
+      <a href="https://www.freeconvert.com" rel="noopener" target="_blank">
+       freeconvert.com
+       <span>
+        ↗
+       </span>
+      </a>
+     </div>
+    </div>
+   </div>
+  </section>
+  <section class="rv app-page" data-page="explore" id="presets-am">
+   <h2>
+    Presets AM
+   </h2>
+   <div class="grid">
+    <a class="card" href="https://alightcreative.com/am/share/u/6KjfONEg7zXmLYaRbZJ4yaZGlWm2/p/v8DIdIUTvy-7ebd1cf3975da55d" rel="noopener" style="text-decoration:none;color:inherit" target="_blank">
+     <div aria-hidden="true" class="gi">
+      <svg viewbox="0 0 24 24">
+       <path d="M4 4h16v16H4z">
+       </path>
+       <path d="M8 8h8M8 12h8M8 16h5">
+       </path>
+      </svg>
+     </div>
+     <h3>
+      CC &amp; OVERLAY - Dhikzzz
+     </h3>
+     <span class="tag">
+      Buka Preset ↗
+     </span>
+    </a>
+    <a class="card" href="https://alightcreative.com/am/share/u/6KjfONEg7zXmLYaRbZJ4yaZGlWm2/p/yCImEvnuBJ-d76e5eca0ab1b50e" rel="noopener" style="text-decoration:none;color:inherit" target="_blank">
+     <div aria-hidden="true" class="gi">
+      <svg viewbox="0 0 24 24">
+       <path d="M4 4h16v16H4z">
+       </path>
+       <path d="M8 8h8M8 12h8M8 16h5">
+       </path>
+      </svg>
+     </div>
+     <h3>
+      Wish You Were Here - Dhikzzz
+     </h3>
+     <span class="tag">
+      Buka Preset ↗
+     </span>
+    </a>
+    <a class="card" href="https://alightcreative.com/am/share/u/6KjfONEg7zXmLYaRbZJ4yaZGlWm2/p/cTPfvU67kI-ffca60bbfd7d0945" rel="noopener" style="text-decoration:none;color:inherit" target="_blank">
+     <div aria-hidden="true" class="gi">
+      <svg viewbox="0 0 24 24">
+       <path d="M4 4h16v16H4z">
+       </path>
+       <path d="M8 8h8M8 12h8M8 16h5">
+       </path>
+      </svg>
+     </div>
+     <h3>
+      Happy Birthday To Me - Dhikzzz
+     </h3>
+     <span class="tag">
+      Buka Preset ↗
+     </span>
+    </a>
+    <a class="card" href="https://alightcreative.com/am/share/u/6KjfONEg7zXmLYaRbZJ4yaZGlWm2/p/BvZZHawX0a-484dd3fa142b2090" rel="noopener" style="text-decoration:none;color:inherit" target="_blank">
+     <div aria-hidden="true" class="gi">
+      <svg viewbox="0 0 24 24">
+       <path d="M4 4h16v16H4z">
+       </path>
+       <path d="M8 8h8M8 12h8M8 16h5">
+       </path>
+      </svg>
+     </div>
+     <h3>
+      Orang Yang Salah - Di Matamu - Dhikzzz
+     </h3>
+     <span class="tag">
+      Buka Preset ↗
+     </span>
+    </a>
+    <a class="card" href="https://alightcreative.com/am/share/u/X1yqeQIHepS1Kw6V914Wmy5TEUS2/p/f1LDBsxIWs-a53b925ee50289b0" rel="noopener" style="text-decoration:none;color:inherit" target="_blank">
+     <div aria-hidden="true" class="gi">
+      <svg viewbox="0 0 24 24">
+       <path d="M4 4h16v16H4z">
+       </path>
+       <path d="M7 15l3-3 2 2 3-4 3 5">
+       </path>
+      </svg>
+     </div>
+     <h3>
+      Foto HD - Dhikzzz
+     </h3>
+     <span class="tag">
+      Buka Preset ↗
+     </span>
+    </a>
+    <a class="card" href="https://alightcreative.com/am/share/u/X1yqeQIHepS1Kw6V914Wmy5TEUS2/p/X9UKxPHLJC-acc7f3a0683abe7f" rel="noopener" style="text-decoration:none;color:inherit" target="_blank">
+     <div aria-hidden="true" class="gi">
+      <svg viewbox="0 0 24 24">
+       <path d="M4 4h16v16H4z">
+       </path>
+       <path d="M8 8h8M8 12h8M8 16h5">
+       </path>
+      </svg>
+     </div>
+     <h3>
+      Lobby - Dhikzzz
+     </h3>
+     <span class="tag">
+      Buka Preset ↗
+     </span>
+    </a>
+    <a class="card" href="https://alightcreative.com/am/share/u/nEcVV2k0vKT9t0zEJYOa2aIBJJo1/p/3K6avEZCCG-96daa93b12c798c5" rel="noopener" style="text-decoration:none;color:inherit" target="_blank">
+     <div aria-hidden="true" class="gi">
+      <svg viewbox="0 0 24 24">
+       <path d="M4 4h16v16H4z">
+       </path>
+       <path d="M8 8h8M8 12h8M8 16h5">
+       </path>
+      </svg>
+     </div>
+     <h3>
+      Disaat Sendiri - Dhikzzz
+     </h3>
+     <span class="tag">
+      Buka Preset ↗
+     </span>
+    </a>
+    <a class="card" href="https://alightcreative.com/am/share/u/nEcVV2k0vKT9t0zEJYOa2aIBJJo1/p/y6ZPotXSFG-d62506f27d9b6b99" rel="noopener" style="text-decoration:none;color:inherit" target="_blank">
+     <div aria-hidden="true" class="gi">
+      <svg viewbox="0 0 24 24">
+       <path d="M4 4h16v16H4z">
+       </path>
+       <path d="M8 8h8M8 12h8M8 16h5">
+       </path>
+      </svg>
+     </div>
+     <h3>
+      Bukan Cinta Biasa - Dhikzzz
+     </h3>
+     <span class="tag">
+      Buka Preset ↗
+     </span>
+    </a>
+   </div>
+  </section>
+  <section class="rv app-page" data-page="explore" id="editing">
+   <h2>
+    Editing
+   </h2>
+   <div class="grid">
+    <div class="card editing-card">
+     <div class="editing-media">
+      <img alt="CD" loading="lazy" src="https://raw.githubusercontent.com/DhikzzzSG/Dhikzzz/main/Music%20Lyrics%20-%20Ingredients/CD.jpg"/>
+     </div>
+     <h3>
+      CD
+     </h3>
+     <a class="editing-open" href="https://github.com/DhikzzzSG/Dhikzzz/blob/main/Music%20Lyrics%20-%20Ingredients/CD.jpg" rel="noopener" target="_blank">
+      Buka file ↗
+     </a>
+    </div>
+    <div class="card editing-card">
+     <div class="editing-media">
+      <img alt="Centang" loading="lazy" src="https://raw.githubusercontent.com/DhikzzzSG/Dhikzzz/main/Music%20Lyrics%20-%20Ingredients/Centang.png"/>
+     </div>
+     <h3>
+      Centang
+     </h3>
+     <a class="editing-open" href="https://github.com/DhikzzzSG/Dhikzzz/blob/main/Music%20Lyrics%20-%20Ingredients/Centang.png" rel="noopener" target="_blank">
+      Buka file ↗
+     </a>
+    </div>
+    <div class="card editing-card">
+     <div class="editing-media">
+      <video controls="" playsinline="" preload="metadata">
+       <source src="https://raw.githubusercontent.com/DhikzzzSG/Dhikzzz/main/Music%20Lyrics%20-%20Ingredients/Garis%20Putih.mp4" type="video/mp4"/>
+      </video>
+     </div>
+     <h3>
+      Garis Putih
+     </h3>
+     <a class="editing-open" href="https://github.com/DhikzzzSG/Dhikzzz/blob/main/Music%20Lyrics%20-%20Ingredients/Garis%20Putih.mp4" rel="noopener" target="_blank">
+      Buka file ↗
+     </a>
+    </div>
+    <div class="card editing-card">
+     <div class="editing-media">
+      <video controls="" playsinline="" preload="metadata">
+       <source src="https://raw.githubusercontent.com/DhikzzzSG/Dhikzzz/main/Music%20Lyrics%20-%20Ingredients/Glitch%201.mp4" type="video/mp4"/>
+      </video>
+     </div>
+     <h3>
+      Glitch 1
+     </h3>
+     <a class="editing-open" href="https://github.com/DhikzzzSG/Dhikzzz/blob/main/Music%20Lyrics%20-%20Ingredients/Glitch%201.mp4" rel="noopener" target="_blank">
+      Buka file ↗
+     </a>
+    </div>
+    <div class="card editing-card">
+     <div class="editing-media">
+      <video controls="" playsinline="" preload="metadata">
+       <source src="https://raw.githubusercontent.com/DhikzzzSG/Dhikzzz/main/Music%20Lyrics%20-%20Ingredients/Glitch%202.mp4" type="video/mp4"/>
+      </video>
+     </div>
+     <h3>
+      Glitch 2
+     </h3>
+     <a class="editing-open" href="https://github.com/DhikzzzSG/Dhikzzz/blob/main/Music%20Lyrics%20-%20Ingredients/Glitch%202.mp4" rel="noopener" target="_blank">
+      Buka file ↗
+     </a>
+    </div>
+    <div class="card editing-card">
+     <div class="editing-media">
+      <video controls="" playsinline="" preload="metadata">
+       <source src="https://raw.githubusercontent.com/DhikzzzSG/Dhikzzz/main/Music%20Lyrics%20-%20Ingredients/Particle.mp4" type="video/mp4"/>
+      </video>
+     </div>
+     <h3>
+      Particle
+     </h3>
+     <a class="editing-open" href="https://github.com/DhikzzzSG/Dhikzzz/blob/main/Music%20Lyrics%20-%20Ingredients/Particle.mp4" rel="noopener" target="_blank">
+      Buka file ↗
+     </a>
+    </div>
+    <div class="card editing-card">
+     <div class="editing-media">
+      <video controls="" playsinline="" preload="metadata">
+       <source src="https://raw.githubusercontent.com/DhikzzzSG/Dhikzzz/main/Music%20Lyrics%20-%20Ingredients/Snow.mp4" type="video/mp4"/>
+      </video>
+     </div>
+     <h3>
+      Snow
+     </h3>
+     <a class="editing-open" href="https://github.com/DhikzzzSG/Dhikzzz/blob/main/Music%20Lyrics%20-%20Ingredients/Snow.mp4" rel="noopener" target="_blank">
+      Buka file ↗
+     </a>
+    </div>
+   </div>
+  </section>
+  <section class="rv app-page" data-page="explore" id="contact">
+   <h2>
+    Contact
+   </h2>
+   <div class="card" style="text-align:center">
     <div class="btns">
-      <a class="btn p" href="https://github.com/dhikzzzgalaxy" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn" href="https://dhikzzzgalaxy.vercel.app/" target="_blank" rel="noopener">Website</a>
+     <a class="btn p" href="https://github.com/dhikzzzgalaxy" rel="noopener" target="_blank">
+      GitHub
+     </a>
+     <a class="btn" href="https://dhikzzzgalaxy.vercel.app/" rel="noopener" target="_blank">
+      Website
+     </a>
     </div>
+   </div>
+  </section>
+  <section class="rv app-page" data-page="music" id="music">
+   <h2>
+    Music
+   </h2>
+   <div class="card music-player">
+    <div aria-label="Daftar lagu" class="music-list" id="musicList">
+     <button aria-pressed="false" class="music-track" data-track="0" type="button">
+      <span class="track-no">
+       01
+      </span>
+      <span class="track-name">
+       Who I Am
+      </span>
+      <span class="track-play">
+       ▶
+      </span>
+     </button>
+     <button aria-pressed="false" class="music-track" data-track="1" type="button">
+      <span class="track-no">
+       02
+      </span>
+      <span class="track-name">
+       Di Balik Diamku
+      </span>
+      <span class="track-play">
+       ▶
+      </span>
+     </button>
+     <button aria-pressed="false" class="music-track" data-track="2" type="button">
+      <span class="track-no">
+       03
+      </span>
+      <span class="track-name">
+       Di Dalam Sunyi Malam
+      </span>
+      <span class="track-play">
+       ▶
+      </span>
+     </button>
+     <button aria-pressed="false" class="music-track" data-track="3" type="button">
+      <span class="track-no">
+       04
+      </span>
+      <span class="track-name">
+       Bad Liar
+      </span>
+      <span class="track-play">
+       ▶
+      </span>
+     </button>
+     <button aria-pressed="false" class="music-track" data-track="4" type="button">
+      <span class="track-no">
+       05
+      </span>
+      <span class="track-name">
+       Back To Friends
+      </span>
+      <span class="track-play">
+       ▶
+      </span>
+     </button>
+     <button aria-pressed="false" class="music-track" data-track="5" type="button">
+      <span class="track-no">
+       06
+      </span>
+      <span class="track-name">
+       Alone
+      </span>
+      <span class="track-play">
+       ▶
+      </span>
+     </button>
+     <button aria-pressed="false" class="music-track" data-track="6" type="button">
+      <span class="track-no">
+       07
+      </span>
+      <span class="track-name">
+       Alive
+      </span>
+      <span class="track-play">
+       ▶
+      </span>
+     </button>
+     <button aria-pressed="false" class="music-track" data-track="7" type="button">
+      <span class="track-no">
+       08
+      </span>
+      <span class="track-name">
+       About You
+      </span>
+      <span class="track-play">
+       ▶
+      </span>
+     </button>
+     <button aria-pressed="false" class="music-track" data-track="8" type="button">
+      <span class="track-no">
+       09
+      </span>
+      <span class="track-name">
+       Intel Inside
+      </span>
+      <span class="track-play">
+       ▶
+      </span>
+     </button>
+     <button aria-pressed="false" class="music-track" data-track="9" type="button">
+      <span class="track-no">
+       10
+      </span>
+      <span class="track-name">
+       Impossible
+      </span>
+      <span class="track-play">
+       ▶
+      </span>
+     </button>
+     <button aria-pressed="false" class="music-track" data-track="10" type="button">
+      <span class="track-no">
+       11
+      </span>
+      <span class="track-name">
+       Ghost
+      </span>
+      <span class="track-play">
+       ▶
+      </span>
+     </button>
+     <button aria-pressed="false" class="music-track" data-track="11" type="button">
+      <span class="track-no">
+       12
+      </span>
+      <span class="track-name">
+       Darkside
+      </span>
+      <span class="track-play">
+       ▶
+      </span>
+     </button>
+     <button aria-pressed="false" class="music-track" data-track="12" type="button">
+      <span class="track-no">
+       13
+      </span>
+      <span class="track-name">
+       Cinta Dalam Diam
+      </span>
+      <span class="track-play">
+       ▶
+      </span>
+     </button>
+     <button aria-pressed="false" class="music-track" data-track="13" type="button">
+      <span class="track-no">
+       14
+      </span>
+      <span class="track-name">
+       Payphone
+      </span>
+      <span class="track-play">
+       ▶
+      </span>
+     </button>
+     <button aria-pressed="false" class="music-track" data-track="14" type="button">
+      <span class="track-no">
+       15
+      </span>
+      <span class="track-name">
+       On My Way
+      </span>
+      <span class="track-play">
+       ▶
+      </span>
+     </button>
+     <button aria-pressed="false" class="music-track" data-track="15" type="button">
+      <span class="track-no">
+       16
+      </span>
+      <span class="track-name">
+       Not You
+      </span>
+      <span class="track-play">
+       ▶
+      </span>
+     </button>
+     <button aria-pressed="false" class="music-track" data-track="16" type="button">
+      <span class="track-no">
+       17
+      </span>
+      <span class="track-name">
+       Night Changes
+      </span>
+      <span class="track-play">
+       ▶
+      </span>
+     </button>
+     <button aria-pressed="false" class="music-track" data-track="17" type="button">
+      <span class="track-no">
+       18
+      </span>
+      <span class="track-name">
+       Multo
+      </span>
+      <span class="track-play">
+       ▶
+      </span>
+     </button>
+     <button aria-pressed="false" class="music-track" data-track="18" type="button">
+      <span class="track-no">
+       19
+      </span>
+      <span class="track-name">
+       Where We Are
+      </span>
+      <span class="track-play">
+       ▶
+      </span>
+     </button>
+     <button aria-pressed="false" class="music-track" data-track="19" type="button">
+      <span class="track-no">
+       20
+      </span>
+      <span class="track-name">
+       Unconditionally
+      </span>
+      <span class="track-play">
+       ▶
+      </span>
+     </button>
+     <button aria-pressed="false" class="music-track" data-track="20" type="button">
+      <span class="track-no">
+       21
+      </span>
+      <span class="track-name">
+       Strong
+      </span>
+      <span class="track-play">
+       ▶
+      </span>
+     </button>
+     <button aria-pressed="false" class="music-track" data-track="21" type="button">
+      <span class="track-no">
+       22
+      </span>
+      <span class="track-name">
+       Right Now
+      </span>
+      <span class="track-play">
+       ▶
+      </span>
+     </button>
+     <button aria-pressed="false" class="music-track" data-track="22" type="button">
+      <span class="track-no">
+       23
+      </span>
+      <span class="track-name">
+       Rewrite The Stars
+      </span>
+      <span class="track-play">
+       ▶
+      </span>
+     </button>
+    </div>
+    <audio id="headerMusicAudio" loop="" playsinline="" preload="auto">
+    </audio>
+    <audio id="menuMusicAudio" playsinline="" preload="none">
+    </audio>
+   </div>
+  </section>
+  <section class="pers pin-only app-page" data-page="profile" id="personal">
+   <h2 class="account-title">
+    Personal Account
+   </h2>
+   <div class="lockc" id="lock">
+    <div aria-hidden="true" class="lock-icon">
+     <svg viewbox="0 0 24 24">
+      <rect height="11" rx="2.2" width="15" x="4.5" y="10">
+      </rect>
+      <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3">
+      </path>
+     </svg>
+    </div>
+    <h3>
+     Masukkan PIN
+    </h3>
+    <input aria-label="PIN" autocomplete="off" class="pinin" id="pin" inputmode="none" maxlength="6" pattern="[0-9]*" readonly="" type="password"/>
+    <div aria-label="Enam digit PIN" aria-live="polite" class="pin-dots" id="pinDots">
+     <span class="pin-dot">
+     </span>
+     <span class="pin-dot">
+     </span>
+     <span class="pin-dot">
+     </span>
+     <span class="pin-dot">
+     </span>
+     <span class="pin-dot">
+     </span>
+     <span class="pin-dot">
+     </span>
+    </div>
+    <div aria-live="polite" class="err" id="err">
+    </div>
+    <div aria-label="Keyboard PIN" class="pinpad" id="pinpad">
+     <button class="pin-key" data-key="1" type="button">
+      1
+     </button>
+     <button class="pin-key" data-key="2" type="button">
+      2
+     </button>
+     <button class="pin-key" data-key="3" type="button">
+      3
+     </button>
+     <button class="pin-key" data-key="4" type="button">
+      4
+     </button>
+     <button class="pin-key" data-key="5" type="button">
+      5
+     </button>
+     <button class="pin-key" data-key="6" type="button">
+      6
+     </button>
+     <button class="pin-key" data-key="7" type="button">
+      7
+     </button>
+     <button class="pin-key" data-key="8" type="button">
+      8
+     </button>
+     <button class="pin-key" data-key="9" type="button">
+      9
+     </button>
+     <button aria-label="Hapus semua PIN" class="pin-key clear" data-key="clear" type="button">
+      C
+     </button>
+     <button class="pin-key" data-key="0" type="button">
+      0
+     </button>
+     <button aria-label="Hapus angka terakhir" class="pin-key action" data-key="back" type="button">
+      ⌫
+     </button>
+    </div>
+   </div>
+   <div class="card" hidden="" id="acc">
+   </div>
+  </section>
+  <div class="music-float">
+   <button aria-label="Nyalakan musik" aria-pressed="false" class="music-toggle" id="musicToggle" type="button">
+    <span aria-hidden="true" class="music-toggle-icon">
+     ▶
+    </span>
+   </button>
   </div>
-</section>
-
-
-<!-- Data Personal -->
-<!--  PIN 125507 -->
-<section id="personal" class="pers pin-only">
-  <h2 class="account-title">Personal Account</h2>
-  <div class="lockc" id="lock">
-    <div class="lock-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2.2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></div>
-    <h3>Masukkan PIN</h3>
-    <input class="pinin" id="pin" type="password" inputmode="none" pattern="[0-9]*" maxlength="6" autocomplete="off" aria-label="PIN" readonly>
-    <div class="pin-dots" id="pinDots" aria-label="Enam digit PIN" aria-live="polite">
-      <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
-    </div>
-    <div class="err" id="err" aria-live="polite"></div>
-    <div class="pinpad" id="pinpad" aria-label="Keyboard PIN">
-      <button class="pin-key" type="button" data-key="1">1</button><button class="pin-key" type="button" data-key="2">2</button><button class="pin-key" type="button" data-key="3">3</button>
-      <button class="pin-key" type="button" data-key="4">4</button><button class="pin-key" type="button" data-key="5">5</button><button class="pin-key" type="button" data-key="6">6</button>
-      <button class="pin-key" type="button" data-key="7">7</button><button class="pin-key" type="button" data-key="8">8</button><button class="pin-key" type="button" data-key="9">9</button>
-      <button class="pin-key clear" type="button" data-key="clear" aria-label="Hapus semua PIN">C</button><button class="pin-key" type="button" data-key="0">0</button><button class="pin-key action" type="button" data-key="back" aria-label="Hapus angka terakhir">⌫</button>
-    </div>
+  <div aria-label="Navigasi utama" class="mobile-dock">
+   <span aria-hidden="true" class="dock-indicator">
+   </span>
+   <a data-page="home" href="#home">
+    Home
+   </a>
+   <a data-page="explore" href="#explore">
+    Explore
+   </a>
+   <a data-page="music" href="#music">
+    Music
+   </a>
+   <a data-page="profile" href="#profile">
+    Profile
+   </a>
   </div>
-  <div class="card" id="acc" hidden></div>
-</section>
-
-<footer>© Dhikzzz</footer>
-
-<script>
-// Typing role
-const roles=['Web Pribadi','Penyimpanan Pribadi','Catatan Pribadi','Data Pribadi'];let ri=0,ci=0,del=false;const el=document.getElementById('role');
-(function type(){const w=roles[ri];el.textContent=w.slice(0,ci)+'┃';
-if(!del&&ci<w.length)ci++;else if(!del){del=true;return setTimeout(type,1200)}else if(ci>0)ci--;else{del=false;ri=(ri+1)%roles.length}
-setTimeout(type,del?40:90)})();
-// Reveal + counters + bars
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('on');
-e.target.querySelectorAll('.bar i').forEach(b=>b.style.transform='scaleX('+b.dataset.w/100+')');
-e.target.querySelectorAll('[data-n]').forEach(n=>{const t=+n.dataset.n;let c=0;const id=setInterval(()=>{c+=Math.ceil(t/30);if(c>=t){c=t;clearInterval(id)}n.textContent=c+'+'},40)});
-io.unobserve(e.target)}),{threshold:0.01,rootMargin:'0px 0px 18% 0px'});
-document.querySelectorAll('.rv').forEach(s=>io.observe(s));
-// Menu hamburger
-const bg=document.getElementById('burger'),mn=document.getElementById('menu');
-// Drag Liquid Glass: tahan sebentar lalu geser indikator; halaman tidak ikut scroll.
-const menuLinks=[...mn.querySelectorAll('a[href^="#"]')];
-const indicator=document.createElement('span');indicator.className='menu-indicator';indicator.setAttribute('aria-hidden','true');mn.prepend(indicator);
-let holdTimer=null,dragging=false,dragOrigin=null,dragTarget=null,suppressMenuClick=false,pointerId=null;
-function moveIndicator(link){if(!link)return;const y=link.offsetTop-mn.clientTop;indicator.style.height=link.offsetHeight+'px';indicator.style.transform=`translateY(${y}px)`;}
-function linkAtPoint(x,y){const el=document.elementFromPoint(x,y);return el?.closest('#menu a[href^="#"]')||null}
-mn.addEventListener('pointerdown',e=>{
- const link=e.target.closest('a[href^="#"]');if(!link||e.button!==0)return;
- dragOrigin=link;dragTarget=link;pointerId=e.pointerId;clearTimeout(holdTimer);
- // touch-action:none on the menu prevents the browser from scrolling the page.
- holdTimer=setTimeout(()=>{dragging=true;mn.classList.add('dragging');try{mn.setPointerCapture(pointerId)}catch(_){}moveIndicator(dragOrigin);},220);
-});
-mn.addEventListener('pointermove',e=>{
- if(!dragging||e.pointerId!==pointerId)return;
- if(e.cancelable)e.preventDefault();
- const link=linkAtPoint(e.clientX,e.clientY);
- if(link&&menuLinks.includes(link)){dragTarget=link;moveIndicator(link)}
-},{passive:false});
-function finishMenuDrag(e){
- if(pointerId!==null&&e?.pointerId!==undefined&&e.pointerId!==pointerId)return;
- clearTimeout(holdTimer);
- if(!dragging){dragOrigin=null;pointerId=null;return;}
- dragging=false;mn.classList.remove('dragging');suppressMenuClick=true;
- const target=dragTarget;
- if(target){const href=target.getAttribute('href');tm(false);if(location.hash===href){const section=document.querySelector(href);section?.scrollIntoView({behavior:'smooth',block:'start'});}else location.hash=href;}
- setTimeout(()=>{suppressMenuClick=false},350);dragOrigin=null;dragTarget=null;pointerId=null;
-}
-mn.addEventListener('pointerup',finishMenuDrag);
-mn.addEventListener('pointercancel',finishMenuDrag);
-mn.addEventListener('click',e=>{if(suppressMenuClick){e.preventDefault();e.stopImmediatePropagation();}},true);
-function tm(o){mn.classList.toggle('open',o);bg.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);if(!o)mn.classList.remove('dragging')}
-bg.addEventListener('click',e=>{e.stopPropagation();tm(!mn.classList.contains('open'))});
-mn.addEventListener('click',e=>{const link=e.target.closest('a[href^="#"]');if(link){tm(false)}});
-
-document.addEventListener('click',e=>{if(!mn.contains(e.target)&&!bg.contains(e.target))tm(false)});
-addEventListener('keydown',e=>{if(e.key==='Escape')tm(false)});
-
+  <footer>
+   © Dhikzzz
+  </footer>
+  <script>
+   const roles=['Web Pribadi','Penyimpanan Pribadi','Catatan Pribadi','Data Pribadi'];let ri=0,ci=0,del=false;const role=document.getElementById('role');(function type(){if(!role)return;const w=roles[ri];role.textContent=w.slice(0,ci)+'┃';if(!del&&ci<w.length)ci++;else if(!del){del=true;return setTimeout(type,1200)}else if(ci>0)ci--;else{del=false;ri=(ri+1)%roles.length}setTimeout(type,del?40:90)})();const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.01,rootMargin:'0px 0px 18% 0px'});document.querySelectorAll('.rv').forEach(x=>io.observe(x));// Data Music Link
 // Dua pemutar terpisah: musik header berulang, pemutar pada menu Music independen.
 const musicToggle=document.getElementById('musicToggle');
 const headerMusicAudio=document.getElementById('headerMusicAudio');
@@ -512,15 +2148,34 @@ const musicTrackButtons=[...document.querySelectorAll('.music-track[data-track]'
 const musicPlaylist=[
   {title:'Who I Am',src:'https://raw.githubusercontent.com/DhikzzzSG/Dhikzzz/main/Music/Who%20I%20Am.mp3'},
   {title:'Di Balik Diamku',src:'https://raw.githubusercontent.com/DhikzzzSG/Dhikzzz/main/Music/Di%20Balik%20Diamku.mp3'},
-  {title:'Di Dalam Sunyi Malam',src:'https://raw.githubusercontent.com/DhikzzzSG/Dhikzzz/main/Music/Di%20Dalam%20Sunyi%20Malam.mp3'}
+  {title:'Di Dalam Sunyi Malam',src:'https://raw.githubusercontent.com/DhikzzzSG/Dhikzzz/main/Music/Di%20Dalam%20Sunyi%20Malam.mp3'},
+  {title:'Bad Liar',src:'https://raw.githubusercontent.com/DhikzzzSG/Dhikzzz/main/Music/Bad%20Liar.mp3'},
+  {title:'Back To Friends',src:'https://raw.githubusercontent.com/DhikzzzSG/Dhikzzz/main/Music/Back%20To%20Friends.mp3'},
+  {title:'Alone',src:'https://raw.githubusercontent.com/DhikzzzSG/Dhikzzz/main/Music/Alone.mp3'},
+  {title:'Alive',src:'https://raw.githubusercontent.com/DhikzzzSG/Dhikzzz/main/Music/Alive.mp3'},
+  {title:'About You',src:'https://raw.githubusercontent.com/DhikzzzSG/Dhikzzz/main/Music/About%20You.mp3'},
+  {title:'Intel Inside',src:'https://raw.githubusercontent.com/DhikzzzSG/Dhikzzz/main/Music/Intel%20Inside.mp3'},
+  {title:'Impossible',src:'https://raw.githubusercontent.com/DhikzzzSG/Dhikzzz/main/Music/Impossible.mp3'},
+  {title:'Ghost',src:'https://raw.githubusercontent.com/DhikzzzSG/Dhikzzz/main/Music/Ghost.mp3'},
+  {title:'Darkside',src:'https://raw.githubusercontent.com/DhikzzzSG/Dhikzzz/main/Music/Darkside.mp3'},
+  {title:'Cinta Dalam Diam',src:'https://raw.githubusercontent.com/DhikzzzSG/Dhikzzz/main/Music/CInta%20Dalam%20Diam.mp3'},
+  {title:'Payphone',src:'https://raw.githubusercontent.com/DhikzzzSG/Dhikzzz/main/Music/Payphone.mp3'},
+  {title:'On My Way',src:'https://raw.githubusercontent.com/DhikzzzSG/Dhikzzz/main/Music/On%20My%20Way.mp3'},
+  {title:'Not You',src:'https://raw.githubusercontent.com/DhikzzzSG/Dhikzzz/main/Music/Not%20You.mp3'},
+  {title:'Night Changes',src:'https://raw.githubusercontent.com/DhikzzzSG/Dhikzzz/main/Music/Night%20Changes.mp3'},
+  {title:'Multo',src:'https://raw.githubusercontent.com/DhikzzzSG/Dhikzzz/main/Music/Multo.mp3'},
+  {title:'Where We Are',src:'https://raw.githubusercontent.com/DhikzzzSG/Dhikzzz/main/Music/Where%20We%20Are.mp3'},
+  {title:'Unconditionally',src:'https://raw.githubusercontent.com/DhikzzzSG/Dhikzzz/main/Music/Unconditionally.mp3'},
+  {title:'Strong',src:'https://raw.githubusercontent.com/DhikzzzSG/Dhikzzz/main/Music/Strong.mp3'},
+  {title:'Right Now',src:'https://raw.githubusercontent.com/DhikzzzSG/Dhikzzz/main/Music/Right%20Now.mp3'},
+  {title:'Rewrite The Stars',src:'https://raw.githubusercontent.com/DhikzzzSG/Dhikzzz/main/Music/Rewrite%20The%20Stars.mp3'}
 ];
 let headerMusicEnabled=true;
 let currentMenuTrack=-1;
-let switchingMusic=false;
 function updateHeaderMusicIcon(playing){
   if(!musicToggle)return;
   musicToggle.classList.toggle('is-playing',playing);
-  musicToggle.setAttribute('aria-label',playing?'Matikan musik header':'Nyalakan musik header');
+  musicToggle.setAttribute('aria-label',playing?'Matikan musik':'Nyalakan musik');
   musicToggle.setAttribute('aria-pressed',String(playing));
   const icon=musicToggle.querySelector('.music-toggle-icon');
   if(icon){icon.textContent=playing?'♫':'▶';icon.setAttribute('aria-hidden','true');}
@@ -541,9 +2196,7 @@ function playHeaderMusic(){
   if(promise?.catch)promise.catch(()=>updateHeaderMusicIcon(false));
 }
 function stopHeaderForMenu(){
-  switchingMusic=true;
   headerMusicAudio.pause();
-  switchingMusic=false;
 }
 function playMenuTrack(index){
   if(index<0||index>=musicPlaylist.length)return;
@@ -600,13 +2253,199 @@ function retryHeaderMusicAfterInteraction(event){
 document.addEventListener('pointerdown',retryHeaderMusicAfterInteraction,true);
 document.addEventListener('keydown',retryHeaderMusicAfterInteraction,true);
 
-// PIN + dekripsi data akun (AES-GCM, kunci dari PBKDF2)
-const D={s:'A7gk+6RlNl2JeLEUVg2lSA==',i:'OiK2VdKslj3KLMYt',c:'w2Zuz737E6P6pHFCA0vzXZaQybk7uEFomEDMB4J05UF4JknWgDqkC8Wq3WrWvG9PKshMn0b9Qmf41niZXipXpLjd+6K7kn6T+XtXmvJ0leixhktnvW6x+qJl67vNq0PF0PBaUvx+0Efn0cZV2oQBQfWmUj6ZSs4H20ouhw==',n:300000};
-const b64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+// DATA PERSONAL — TEKS BIASA (TIDAK DIENKRIPSI)
+// Edit daftar aplikasi, email, nomor ponsel, dan sandi langsung di bawah ini.
+// Perhatian: siapa pun yang dapat melihat file HTML dapat membaca data ini.
+const PERSONAL_PIN = '125507';
+const PERSONAL_ACCOUNTS = [
+  {
+    "app": "Infinix Cloud",
+    "accounts": [
+      {
+        "phone": "085194758828",
+        "email": "dhikzzzgalaxy@gmail.com",
+        "sandi": "DhikzzzGalaxy"
+      }
+    ]
+  },
+  {
+    "app": "Facebook",
+    "accounts": [
+      {
+        "email": "dhikzzzfacebook01@gmail.com",
+        "sandi": "01facebookdhikzzz"
+      },
+      {
+        "label": "Gmail",
+        "email": "dhikzzzfacebook01@gmail.com",
+        "sandi": "01facebookdhikzzz"
+      }
+    ]
+  },
+  {
+    "app": "Bstation",
+    "accounts": [
+      {
+        "email": "dhikzzzgalaxy@gmail.com",
+        "sandi": "DhikzzzGalaxy."
+      }
+    ]
+  },
+  {
+    "app": "MovieBox",
+    "accounts": [
+      {
+        "email": "dhikzzzmoviebox01@gmail.com",
+        "sandi": "01movieboxdhikzzz"
+      },
+      {
+        "label": "Gmail",
+        "email": "dhikzzzmoviebox01@gmail.com",
+        "sandi": "01movieboxdhikzzz"
+      }
+    ]
+  },
+  {
+    "app": "TeraBox",
+    "accounts": [
+      {
+        "email": "dhikzzstorage@gmail.com",
+        "sandi": "DhikzzzTB0."
+      },
+      {
+        "email": "dhikzzesm09@gmail.com",
+        "sandi": "dhikzzesm09"
+      },
+      {
+        "email": "dhikzzgames1@gmail.com",
+        "sandi": "dhikzzesm09"
+      }
+    ]
+  },
+  {
+    "app": "YouTube Kids",
+    "accounts": [
+      {
+        "email": "dhikzzzytkids@gmail.com",
+        "sandi": "kidsytdhikzzz"
+      }
+    ]
+  },
+  {
+    "app": "Fizzo Novel",
+    "accounts": [
+      {
+        "email": "dhikzzzfizzonovel01@gmail.com",
+        "sandi": "DhikzzzFN"
+      },
+      {
+        "email": "dhikzzzfizzonovel01@gmail.com",
+        "sandi": "01fizzonoveldhikzzz",
+        "label": "Gmail"
+      }
+    ]
+  },
+  {
+    "app": "Capcut",
+    "accounts": [
+      {
+        "email": "dhikzzzcapcut01@gmail.com",
+        "sandi": "DhikzzzCC"
+      },
+      {
+        "email": "dhikzzzcapcut01@gmail.com",
+        "sandi": "01capcutdhikzzz",
+        "label": "Gmail"
+      }
+    ]
+  },
+  {
+    "app": "Joox",
+    "accounts": [
+      {
+        "email": "dhikzzzjoox01@gmail.com",
+        "sandi": "01jooxdhikzzz"
+      },
+      {
+        "email": "dhikzzzjoox01@gmail.com",
+        "sandi": "01jooxdhikzzz",
+        "label": "Gmail"
+      }
+    ]
+  },
+  {
+    "app": "MediaFire",
+    "accounts": [
+      {
+        "email": "dhikzzzmediafire01@gmail.com",
+        "sandi": "01mediafiredhikzzz"
+      },
+      {
+        "email": "dhikzzzmediafire02@gmail.com",
+        "sandi": "02mediafiredhikzzz"
+      },
+      {
+        "email": "dhikzzzmediafire03@gmail.com",
+        "sandi": "03mediafiredhikzzz"
+      },
+      {
+        "email": "dhikzzzmediafire01@gmail.com",
+        "sandi": "01mediafiredhikzzz",
+        "label": "Gmail"
+      },
+      {
+        "email": "dhikzzzmediafire02@gmail.com",
+        "sandi": "02mediafiredhikzzz",
+        "label": "Gmail"
+      },
+      {
+        "email": "dhikzzzmediafire03@gmail.com",
+        "sandi": "03mediafiredhikzzz",
+        "label": "Gmail"
+      }
+    ]
+  },
+  {
+    "app": "ModsFire",
+    "accounts": [
+      {
+        "email": "dhikzzzmodsfire01@gmail.com",
+        "sandi": "01modsfiredhikzzz"
+      },
+      {
+        "email": "dhikzzzmodsfire01@gmail.com",
+        "sandi": "01modsfiredhikzzz",
+        "label": "Gmail"
+      }
+    ]
+  },
+  {
+    "app": "Garena Delta Force",
+    "accounts": [
+      {
+        "email": "dhikzzzdeltaforce01@gmail.com",
+        "sandi": "01deltaforcedhikzzz"
+      }
+    ]
+  },
+  {
+    "app": "Minecraft",
+    "accounts": [
+      {
+        "email": "",
+        "sandi": ""
+      },
+      {
+        "email": "dhikzzzminecraft01@gmail.com",
+        "sandi": "01minecraftdhikzzz",
+        "label": "Gmail"
+      }
+    ]
+  }
+];
 async function unlock(pin){
- const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveKey']);
- const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(D.s),iterations:D.n,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
- return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(D.i)},k,b64(D.c))));
+ if(pin !== PERSONAL_PIN) throw new Error('PIN salah');
+ return PERSONAL_ACCOUNTS;
 }
 const pin=document.getElementById('pin'),err=document.getElementById('err'),lock=document.getElementById('lock'),acc=document.getElementById('acc'),pinDots=[...document.querySelectorAll('#pinDots .pin-dot')];
 function syncPinDots(){pinDots.forEach((dot,i)=>dot.classList.toggle('filled',i<pin.value.length))}
@@ -617,8 +2456,36 @@ function row(label,val,secret){
  const r=mk('div','row'),v=mk('b',null,secret?'••••••••••':val);r.append(mk('span',null,label),v);
  if(secret){let sh=false;const e=mk('button','mini','Lihat');e.onclick=()=>{sh=!sh;v.textContent=sh?val:'••••••••••';e.textContent=sh?'Sembunyi':'Lihat'};r.append(e)}
  const c=mk('button','mini','Salin');c.onclick=()=>copy(val,c);r.append(c);return r}
-function show(d){acc.replaceChildren(mk('h3',null,d.app),row('Email',d.email),row('Nama',d.nama),row('Sandi',d.sandi,true));
- lock.hidden=true;acc.hidden=false;document.body.classList.add('unlocked');document.getElementById('personal').classList.remove('pin-only');pin.value='';syncPinDots();err.textContent=''}
+function show(groups){
+ acc.replaceChildren();
+ groups.forEach(group=>{
+  const section=mk('section','personal-group');
+  section.append(mk('h3',null,group.app));
+  const unlabelledAccounts = group.accounts.filter(account=>!account.label);
+  const showAccountNumbers = unlabelledAccounts.length > 1;
+  const gmailAccounts = group.accounts.filter(account=>(account.label||'').trim().toLowerCase()==='gmail');
+  const numberGmailLabels = gmailAccounts.length > 1;
+  let accountNumber = 0;
+  let gmailNumber = 0;
+  group.accounts.forEach(account=>{
+   // Gmail dihitung terpisah dari akun biasa; nomor Gmail hanya muncul jika ada lebih dari satu.
+   if((account.label||'').trim().toLowerCase()==='gmail'){
+    gmailNumber++;
+    section.append(mk('div','account-label',numberGmailLabels?`Gmail ${gmailNumber}`:'Gmail'));
+   }else if(account.label){
+    section.append(mk('div','account-label',account.label));
+   }else if(showAccountNumbers){
+    accountNumber++;
+    section.append(mk('div','account-label',`Akun ${accountNumber}`));
+   }
+   if(account.phone)section.append(row('Ponsel',account.phone));
+   section.append(row('Email',account.email||'—'));
+   section.append(row('Sandi',account.sandi||'—',!!account.sandi));
+  });
+  acc.append(section);
+ });
+ lock.hidden=true;acc.hidden=false;document.body.classList.add('unlocked');document.getElementById('personal').classList.remove('pin-only');pin.value='';syncPinDots();err.textContent=''
+}
 let busy=false,fails=0;
 document.getElementById('pinpad').addEventListener('click',e=>{
   const key=e.target.closest('button[data-key]');if(!key||busy||pin.disabled)return;
@@ -632,30 +2499,23 @@ document.getElementById('pinpad').addEventListener('click',e=>{
 pin.addEventListener('input',async()=>{
  pin.value=pin.value.replace(/\D/g,'');syncPinDots();err.textContent='';
  if(pin.value.length<6||busy)return;
- if(!(window.crypto&&crypto.subtle)){err.textContent='Browser tidak mendukung (butuh HTTPS).';return}
  busy=true;err.textContent='Memeriksa…';
- try{show(await unlock(pin.value))}
+ try{const groups=await unlock(pin.value);if(currentPage()==='profile')show(groups)}
  catch(e){fails++;pin.value='';syncPinDots();err.textContent='PIN salah';lock.classList.remove('shake');void lock.offsetWidth;lock.classList.add('shake');
   pin.disabled=true;await new Promise(r=>setTimeout(r,Math.min(500*fails,5000)));pin.disabled=false;pin.focus()}
  busy=false});
-// Tampilan halaman Personal (#personal)
-function view(){const p=location.hash==='#personal';if(!p){document.body.classList.remove('unlocked');acc.replaceChildren();acc.hidden=true;lock.hidden=false;pin.value='';syncPinDots();err.textContent='';document.getElementById('personal').classList.add('pin-only')}document.body.classList.toggle('pv',p);if(p){scrollTo(0,0);requestAnimationFrame(()=>pin.focus({preventScroll:true}))}}
-let pageFadeTimer;
-addEventListener('hashchange',()=>{
-  clearTimeout(pageFadeTimer);
-  view();
-  document.body.classList.remove('page-transition');
-  requestAnimationFrame(()=>{
-    document.body.classList.add('page-transition');
-    pageFadeTimer=setTimeout(()=>document.body.classList.remove('page-transition'),240);
-  });
-  const h=location.hash;
-  if(h&&h!=='#personal')requestAnimationFrame(()=>{
-    const target=document.querySelector(h);
-    if(target)target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
-  });
-});
-view();
-</script>
-</body>
+function view(){document.body.classList.remove('unlocked')}view();const pages=[...document.querySelectorAll('.app-page')],pageLinks=[...document.querySelectorAll('.mobile-dock a[data-page]')],dock=document.querySelector('.mobile-dock'),indicator=dock?.querySelector('.dock-indicator');let drag=false,pointerId=null,dragTarget=null,suppress=false;
+function currentPage(){const p=(location.hash||'#home').slice(1);return ['home','explore','music','profile'].includes(p)?p:'home'}
+function lockProfile(){document.body.classList.remove('unlocked');lock.hidden=false;acc.hidden=true;pin.value='';syncPinDots();err.textContent='';document.getElementById('personal').classList.add('pin-only')}
+function setPage(page){if(page==='profile')lockProfile();else lockProfile();pages.forEach(x=>x.classList.toggle('is-active',x.dataset.page===page));document.body.classList.toggle('pv',page==='profile');if(page==='profile'){scrollTo(0,0);requestAnimationFrame(()=>document.getElementById('pin')?.focus({preventScroll:true}))}else scrollTo(0,0);const link=pageLinks.find(x=>x.dataset.page===page);place(link,true)}
+function place(link,instant=false){if(!dock||!indicator||!link)return;const r=link.getBoundingClientRect(),b=dock.getBoundingClientRect();indicator.style.width=r.width+'px';indicator.style.height=r.height+'px';if(instant)indicator.style.transition='none';indicator.style.transform=`translate(${r.left-b.left}px,${(b.height-r.height)/2}px) scale(${drag?1.12:1})`;if(instant)requestAnimationFrame(()=>indicator.style.removeProperty('transition'))}
+function point(x){if(!dock||!indicator)return;const b=dock.getBoundingClientRect(),w=indicator.getBoundingClientRect().width||76;const left=Math.max(0,Math.min(b.width-w,x-b.left-w/2));indicator.style.transform=`translate(${left}px,${(b.height-indicator.offsetHeight)/2}px) scale(${drag?1.12:1})`}
+function hit(x,y){return document.elementFromPoint(x,y)?.closest?.('.mobile-dock a[data-page]')||null}
+function go(page){if(location.hash!==`#${page}`)location.hash=page;else setPage(page)}
+dock?.addEventListener('pointerdown',e=>{dragTarget=e.target.closest?.('a[data-page]')||pageLinks.find(x=>x.dataset.page===currentPage());if(!dragTarget)return;drag=true;pointerId=e.pointerId;dock.classList.add('dragging');point(e.clientX);try{dock.setPointerCapture(e.pointerId)}catch(_){}if(e.cancelable)e.preventDefault()});
+dock?.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==pointerId)return;if(e.cancelable)e.preventDefault();const h=hit(e.clientX,e.clientY);if(h)dragTarget=h;point(e.clientX)},{passive:false});
+function finish(e){if(!drag||e.pointerId!==pointerId)return;drag=false;dock.classList.remove('dragging');suppress=true;const target=dragTarget?.dataset.page||currentPage();const link=pageLinks.find(x=>x.dataset.page===target);if(link)place(link);go(target);setTimeout(()=>suppress=false,350);pointerId=null;dragTarget=null}
+dock?.addEventListener('pointerup',finish);dock?.addEventListener('pointercancel',finish);dock?.addEventListener('click',e=>{const link=e.target.closest?.('a[data-page]');if(link){e.preventDefault();if(!suppress)go(link.dataset.page)}},true);addEventListener('hashchange',()=>setPage(currentPage()));addEventListener('resize',()=>place(pageLinks.find(x=>x.dataset.page===currentPage()),true));setPage(currentPage());
+  </script>
+ </body>
 </html>

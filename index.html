@@ -2195,9 +2195,46 @@ body.pv.unlocked{height:auto!important;min-height:100dvh!important;overflow-y:au
 body.pv.unlocked #personal{display:block!important;height:auto!important;min-height:100dvh!important;max-height:none!important;overflow:visible!important;overflow-y:visible!important;padding-bottom:140px!important;overscroll-behavior: auto!important}
 body.pv.unlocked #acc{display:block!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;content-visibility:visible!important}
 body.pv.unlocked #personal .personal-group{content-visibility:visible!important;contain: none!important}
-@media(max-width:700px){body.pv.unlocked{padding-bottom:110px!important}body.pv.unlocked #personal{padding-bottom:130px!important}}
+	@media(max-width:700px){body.pv.unlocked{padding-bottom:110px!important}body.pv.unlocked #personal{padding-bottom:130px!important}}
 
-</style>
+	/* Websites menu: cosmic directory inspired by the supplied reference. */
+	body:has(#websites.is-active){background-color:#020817;background-image:radial-gradient(ellipse at 82% 26%,rgba(0,94,255,.28),transparent 34%),radial-gradient(ellipse at 8% 72%,rgba(0,171,255,.16),transparent 30%),linear-gradient(180deg,#020817,#03102d 58%,#020817);background-attachment:fixed}
+	#websites.app-page.is-active{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;align-items:start;gap:14px;width:min(100%,1040px);padding:100px 20px 132px}
+	#websites .explore-detail-heading,#websites .websites-hero,#websites .websites-search,#websites .websites-results{grid-column:1/-1}
+	#websites .explore-detail-heading{margin:0}
+	#websites .websites-hero{display:flex;align-items:center;gap:22px;margin:4px 0 6px}
+	#websites .websites-globe{display:grid;width:112px;height:112px;flex:none;place-items:center;border:1px solid #168cff;border-radius:28px;color:#20aaff;background:radial-gradient(circle at 36% 26%,rgba(12,109,255,.38),rgba(2,13,42,.94) 70%);box-shadow:inset 0 0 22px rgba(21,112,255,.28),0 0 26px rgba(16,118,255,.54)}
+	#websites .websites-globe svg{width:76px;height:76px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px rgba(20,157,255,.76))}
+	#websites .websites-hero h1{margin:0;color:#f4f8ff;font-size:clamp(2.4rem,7vw,4.4rem);font-weight:800;letter-spacing:-.055em;line-height:1}
+	#websites .websites-hero h1 span{color:#18baff}
+	#websites .websites-hero p{max-width:480px;margin:12px 0 0;color:#c6d9f5;font-size:clamp(.95rem,2.2vw,1.25rem);line-height:1.45}
+	#websites .websites-search{display:flex;align-items:center;gap:14px;margin:4px 0 2px;padding:8px 9px 8px 18px;border:1px solid rgba(39,137,255,.9);border-radius:999px;background:rgba(2,12,35,.84);box-shadow:inset 0 1px rgba(255,255,255,.18),0 0 20px rgba(12,111,255,.24)}
+	#websites .websites-search>svg{width:24px;height:24px;flex:none;fill:none;stroke:#f4f8ff;stroke-width:2}
+	#websites .websites-search input{width:100%;min-height:40px;border:0;outline:0;color:#f4f8ff;background:transparent;font:inherit}
+	#websites .websites-search input::placeholder{color:#b5c9e9}
+	#websites .websites-search button{display:grid;width:42px;height:42px;flex:none;place-items:center;border:1px solid #42cfff;border-radius:50%;color:#fff;background:linear-gradient(145deg,#168eff,#0756e8);box-shadow:0 0 16px rgba(22,142,255,.52);cursor:pointer}
+	#websites .websites-search button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+	#websites .websites-search:focus-within{border-color:#42cfff;box-shadow:0 0 0 3px rgba(35,179,255,.18),0 0 26px rgba(12,111,255,.32)}
+	#websites .websites-results{margin:0;color:#b5c9e9;font-size:.82rem}
+	#websites .web-group{min-width:0;margin:0;padding:12px;border:1px solid rgba(22,143,255,.84);border-radius:24px;background:linear-gradient(135deg,rgba(11,50,121,.76),rgba(2,14,43,.93) 56%,rgba(5,34,90,.85));box-shadow:inset 0 1px 2px rgba(255,255,255,.23),0 0 17px rgba(13,102,255,.19);}
+	#websites .web-group[hidden]{display:none}
+	#websites .web-group h2{margin:0 0 9px;padding:0 2px;color:#f4f8ff;font-size:1.02rem;letter-spacing:-.025em}#websites .web-group h2::after{display:none}#websites .web-group{align-self:start}
+	#websites .web-group>.card{display:grid;width:100%;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:12px;min-height:88px;padding:8px;border:0;border-radius:16px;background:linear-gradient(125deg,rgba(16,86,194,.18),rgba(2,12,37,.58));box-shadow:none;backdrop-filter:none}
+	#websites .web-group .gi{display:grid;width:64px;height:64px;place-items:center;margin:0;border:0;border-radius:16px;color:#12baff;background:rgba(0,48,130,.38);box-shadow:inset 0 0 16px rgba(20,111,255,.24)}
+	#websites .web-group .gi svg{width:48px;height:48px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 7px currentColor)}
+	#websites .web-group:nth-of-type(5n + 2) .gi{color:#b77bff}
+	#websites .web-group:nth-of-type(5n + 3) .gi{color:#19aaff}
+	#websites .web-group:nth-of-type(5n + 4) .gi{color:#36d5ff}
+	#websites .web-group:nth-of-type(5n + 5) .gi{color:#ffd34d}
+	#websites .web-group .links{display:grid;min-width:0;gap:5px}
+	#websites .web-group .links a{display:flex;min-width:0;align-items:center;justify-content:space-between;gap:6px;padding:4px 0;color:#c9dcf7;font-size:.76rem;line-height:1.35;text-decoration:none;overflow-wrap:anywhere}
+	#websites .web-group .links a span{flex:none;color:#17bdff;font-size:1.2rem}
+	#websites .web-group .links a:hover,#websites .web-group .links a:focus-visible{color:#fff;text-decoration:underline;text-decoration-color:#20baff;text-underline-offset:3px}
+	#websites .web-group .links a:focus-visible{outline:2px solid #42cfff;outline-offset:3px;border-radius:4px}
+	@media(max-width:600px){#websites.app-page.is-active{grid-template-columns:1fr;gap:12px;padding:92px 16px 128px}#websites .websites-hero{gap:14px}#websites .websites-globe{width:76px;height:76px;border-radius:20px}#websites .websites-globe svg{width:52px;height:52px}#websites .websites-hero h1{font-size:clamp(2rem,10vw,3rem)}#websites .websites-hero p{margin-top:8px;font-size:.9rem}#websites .web-group{padding:10px;border-radius:21px}#websites .web-group>.card{grid-template-columns:68px minmax(0,1fr);min-height:80px}#websites .web-group .gi{width:58px;height:58px}#websites .web-group .gi svg{width:42px;height:42px}}
+	@media(prefers-reduced-motion:reduce){#websites .web-group{scroll-behavior:auto}}
+
+	</style>
  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
 </head>
  <body>
@@ -2328,6 +2365,16 @@ body.pv.unlocked #personal .personal-group{content-visibility:visible!important;
   </section>
   <section class="rv app-page explore-content" data-page="explore-detail" data-explore-id="websites" id="websites">
    <div class="explore-detail-heading"><button class="explore-back" type="button" aria-label="Kembali ke Explore"><span aria-hidden="true">‹</span><span>Kembali</span></button></div>
+   <header class="websites-hero">
+    <span class="websites-globe" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="23"/><path d="M9 32h46M32 9c7 7 10 15 10 23S39 48 32 55M32 9c-7 7-10 15-10 23s3 16 10 23M14 20h36M14 44h36"/></svg></span>
+    <div><h1>Web<span>sites</span></h1><p>Kumpulan situs pilihan untuk berbagai kebutuhan.</p></div>
+   </header>
+   <form class="websites-search" id="websitesSearchForm" role="search">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+    <input id="websitesSearch" type="search" autocomplete="off" placeholder="Cari website…" aria-label="Cari website berdasarkan kategori atau nama situs">
+    <button type="submit" aria-label="Cari website"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></svg></button>
+   </form>
+   <p class="websites-results" id="websitesResults" aria-live="polite"></p>
    <div class="web-group">
     <h2>
      Bypass ShortLink
@@ -4231,6 +4278,11 @@ function lockProfile(){document.body.classList.remove('unlocked');document.getEl
 function setPage(){const route=currentRoute();lockProfile();pages.forEach(x=>{const active=route.page==='explore-detail'?x.dataset.page==='explore-detail'&&x.dataset.exploreId===route.id:x.dataset.page===route.page;x.classList.toggle('is-active',active)});if(route.page==='explore'&&focusExploreAfterNavigation){focusExploreAfterNavigation=false;requestAnimationFrame(()=>exploreSearch?.focus())}document.body.classList.toggle('pv',route.page==='profile');if(route.page==='profile'){scrollTo(0,0);requestAnimationFrame(()=>document.getElementById('pin')?.focus({preventScroll:true}))}else scrollTo(0,0);const link=pageLinks.find(x=>x.dataset.page===currentPage());place(link,true)}
 function goExploreDetail(id){const next=`#explore/${id}`;if(location.hash===next)setPage();else location.hash=next}
 document.querySelectorAll('.explore-back').forEach(button=>button.addEventListener('click',()=>go('explore')));
+const websitesSearch=document.getElementById('websitesSearch'),websitesResults=document.getElementById('websitesResults'),websiteGroups=[...document.querySelectorAll('#websites .web-group')];
+function filterWebsites(){const term=(websitesSearch?.value||'').trim().toLocaleLowerCase('id');let visible=0;websiteGroups.forEach(group=>{const match=group.innerText.toLocaleLowerCase('id').includes(term);group.hidden=!match;if(match)visible++});if(websitesResults)websitesResults.textContent=term?`${visible} kategori ditemukan`:`${websiteGroups.length} kategori website`}
+websitesSearch?.addEventListener('input',filterWebsites);
+document.getElementById('websitesSearchForm')?.addEventListener('submit',event=>{event.preventDefault();filterWebsites()});
+filterWebsites();
 const photoLightbox=document.querySelector('.photo-lightbox');
  const lightboxImage=photoLightbox?.querySelector('.photo-lightbox-image');
  const lightboxTitle=photoLightbox?.querySelector('.photo-lightbox-title');
